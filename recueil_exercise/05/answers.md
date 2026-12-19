@@ -477,3 +477,24 @@ int main() {
 }
 ```
 
+#### 09-to_string
+Ecrire la fonction _to_string_ permettant de traiter un _vector_ d'entiers et de retourner sa représentation _string_ au format [v1, v2, .., vn]
+
+```c++
+const vector<int> v = {1, 2, 3, 4, 5, 6};
+cout << to_string(v); // [1, 2, 3, 4, 5, 6]
+```
+
+**code**
+```c++
+std::string to_string(const std::vector<int>& v) {  
+	std::stringstream s;  
+    s << "[" << v.front() << ", ";  
+    for (size_t i = 1; i < v.size()-1; ++i) {  
+        s << v.at(i) << ", ";  
+    }  
+    s << v.back() << "]" << std::endl;  
+    return s.str();  
+}
+```
+
