@@ -498,3 +498,22 @@ std::string to_string(const std::vector<int>& v) {
 }
 ```
 
+#### 10-rotate-right
+Ecrire la fonction _rotateRight_ permettant de décaler toutes les valeurs d'un vecteur vers la droite, la dernière valeur prenant la position d'indice 0
+
+```c
+avant : [1, 2, 3, 4, 5, 6, 7, 8, 9]
+après : [9, 1, 2, 3, 4, 5, 6, 7, 8]
+```
+**code**
+```c++
+void rotate_right(std::vector<int>& v) {  
+    std::vector<int> r;  
+    r.push_back(v.back());  
+    for (size_t i = 0; i < v.size()-1; ++i) {  
+        r.push_back(v.at(i));  
+    }  
+    v = r;  
+}
+```
+
