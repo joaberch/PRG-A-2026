@@ -361,3 +361,89 @@ int main() {
 ```
 
 
+#### 07-vector-declaration
+Indiquer ce que va afficher chacune des séquences d'instructions suivantes :
+
+_Il se peut qu'une séquence provoque une erreur à la compilation ou à l'exécution, voire ait un comportement indéfini. Le cas échéant, répondez "Erreur à la compilation", "Erreur à l'exécution" ou "Comportement indéfini"_
+
+```c
+// no 1
+vector<int> v(2,3);
+for(auto e : v) cout << e << ' ';
+--
+3 3
+```
+
+```c
+// no 2
+vector<int> v(4);
+for(auto e : v) cout << e << ' ';
+--
+0 0 0 0
+```
+
+```c
+// no 3
+vector<int> v{1, 2, 3};
+for (auto e: v) cout << e << ' ';
+--
+1 2 3
+```
+
+```c
+// no 4
+vector<int> v{1., 2, 3};
+for (auto e: v) cout << e << ' ';
+--
+Erreur à la compilation
+```
+
+```c
+// no 5
+vector<double> v{1., 2, 3};
+for (auto e: v) cout << e << ' ';
+--
+1 2 3
+```
+
+```c
+// no 6
+vector<int> v(3) = {1, 2, 3};
+for (auto e: v) cout << e << ' ';
+--
+Erreur à la compilation
+```
+
+```c
+// no 7
+vector v{1., 2., 3.};
+for (auto e: v) cout << e << ' ';
+--
+1 2 3
+```
+
+```c
+// no 8
+vector v{1., 2, 3};
+for (auto e: v) cout << e << ' ';
+--
+Erreur à la compilation
+```
+
+```c
+// no 9
+vector v(3,2.f);
+for (auto e: v) cout << e << ' ';
+--
+2 2 2
+```
+
+```c
+// no 10
+vector v(4);
+for (auto e: v) cout << e << ' ';
+--
+Erreur à la compilation
+```
+
+
