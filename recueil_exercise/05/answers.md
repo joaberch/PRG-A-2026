@@ -447,3 +447,33 @@ Erreur à la compilation
 ```
 
 
+#### 08-resize-push-pop
+```c++
+void my_push_back(std::vector<int>& v, const int value) {  
+    v.resize(v.size()+1, value);  
+}  
+  
+void my_pop_back(std::vector<int>& v) {  
+    v.resize(v.size()-1);  
+}  
+  
+void my_resize(std::vector<int>& v, const size_t size, const int value = int()) {  
+    while (v.size()>size) {  
+        v.pop_back();  
+    }  
+    while (v.size()<size) {  
+        v.push_back(value);  
+    }  
+}  
+  
+int main() {  
+    std::vector<int> v{1, 2, 3, 4, 5, 6};  
+    my_push_back(v, 7);     // v contient {1, 2, 3, 4, 5, 6, 7}  
+    my_pop_back(v);         // v contient {1, 2, 3, 4, 5, 6}  
+    my_pop_back(v);         // v contient {1, 2, 3, 4, 5}  
+    my_resize(v,3);         // v contient {1, 2, 3}  
+    my_resize(v,5,1);       // v contient {1, 2, 3, 1, 1}  
+    my_resize(v,8);         // v contient {1, 2, 3, 1, 1, 0, 0, 0}  
+}
+```
+
