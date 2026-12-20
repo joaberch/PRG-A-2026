@@ -1756,4 +1756,35 @@ int main() {
 }
 ```
 
+#### 30-number
+En utilisant exclusivement les services offerts par la classe string, écrire un programme C++ qui, après avoir demandé à l'utilisateur de saisir un nombre entier (de type int) ≥ 0, affiche à l'écran combien de chiffres contient ce nombre et ce que valent le premier chiffre et le dernier chiffre du nombre.
+
+**NB** On supposera ici la saisie utilisateur correcte.
+
+Exemple d'exécution
+
+```
+Entrez un nombre entier >= 0 : 123
+
+Nombre saisi       : 123
+Nombre de chiffres : 3
+Premier chiffre    : 1
+Dernier chiffre    : 3
+```
+**code**
+```c++
+#include <iostream>  
+#include <string>  
+  
+int main() {  
+    std::cout << "Entrez un nombre entier >= 0 :";  
+    std::string input; std::cin >> input;  
+  
+    std::cout << "\nNombre saisi       : " << input << std::endl;  
+    std::cout << "Nombre de chiffres : " << input.length() << std::endl;  
+    std::cout << "Premier chiffre    : " << input.at(0) << std::endl;  
+    std::cout << "Dernier chiffre    : " << input.at(input.length() - 1) << std::endl;  
+}
+```
+
 
