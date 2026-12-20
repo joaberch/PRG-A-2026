@@ -1595,4 +1595,63 @@ Pour rappel, `' ' < '0' < '9' < 'A' < 'Z' < 'a' < 'z'`
 | 4   | `s3 > s5`  | `true`                | premier caractère différent `l` > `g`                                                      |
 | 5   | `s1 > s6`  | `true`                | premier caractère différent `p` > `P`                                                      |
 
+#### 27-concatenate-strings
+**TODO - bon exo pour la révision**
+Indiquer la valeur de la variable `s` après chacune des séquences d'instructions suivantes : (si erreur, indiquez la)
+
+1. 
+```c
+string s = string("A") + "BC";
+--
+ABC
+```
+
+2. 
+```c
+string s = string("AB") + 'C';
+--
+ABC
+```
+
+3. 
+```c
+string s = "A" + "BC";
+--
+Erreur
+```
+
+4. 
+```c
+string s = "AB";
+s += 'C';
+--
+ABC
+```
+
+5. 
+```c
+string s = "AB";
+string ss = s + 5;
+--
+Erreur
+```
+
+6. 
+```c
+string s = "PRG";
+string s1 = "2023-01-01";
+s += s1[4]; 
+s += s1[6];
+--
+PRG-1
+```
+
+7. 
+```c
+string s = "PRG";
+s += to_string(1);
+--
+PRG1
+```
+
 
