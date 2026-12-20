@@ -668,6 +668,76 @@ void vectors() {
     std::cout << "e = a^a = " << to_string(e) << std::endl;
 }
 
-int main() {
+std::string to_string(const std::vector<int>& v) {
+    std::stringstream s;
+    s << "[" << v.front() << ", ";
+    for (size_t i = 1; i < v.size()-1; ++i) {
+        s << v.at(i) << ", ";
+    }
+    s << v.back() << "]" << std::endl;
+    return s.str();
+}
 
+void rotate_right(std::vector<int>& v) {
+    std::vector<int> r;
+    r.push_back(v.back());
+    for (size_t i = 0; i < v.size()-1; ++i) {
+        r.push_back(v.at(i));
+    }
+    v = r;
+}
+
+void remove_middle(std::vector<int>& v) {
+    if (v.size() <= 2) {
+        v = {};
+    }
+    const int n = 2-v.size()%2;
+    for (size_t i = 1+v.size()/2; i < v.size(); ++i) {
+        v[i-n] = v[i];
+    }
+    v.resize(v.size()-n);
+}
+
+void remove_value(std::vector<int>& v, const int value) {
+    std::size_t ctr = 0;
+    for (size_t i = 0; i < v.size(); ++i) {
+        if (v[i] != value) {
+            v[ctr] = v[i];
+            ++ctr;
+        }
+    }
+    v.resize(ctr);
+}
+
+void unique(std::vector<int>& v) {
+    std::size_t ctr = 1;
+    for (size_t i = 1; i < v.size(); ++i) {
+        if (v[i] != v[i-1]) {
+            v[ctr] = v[i];
+            ++ctr;
+        }
+    }
+    v.resize(ctr);
+}
+
+void replace_even(std::vector<int>& v, const int value) {
+    std::size_t ctr = 0;
+    for (size_t i = 0; i < v.size(); ++i) {
+        if (v[i]%2 == 1) {
+            v[ctr] = value;
+        }
+        ++ctr;
+    }
+}
+
+int main() {
+    std::vector v { 1, 2, 3, 4, 3, 6, 4, 1, 2};
+    std::cout << to_string(v) << " -> ";
+    replace_even(v, 0);
+    std::cout << to_string(v) << std::endl;
+
+    std::vector a { 3, 4, 5, 6, 2, 4, 3};
+    std::cout << to_string(a) << " -> ";
+    replace_even(a, -1);
+    std::cout << to_string(a) << std::endl;
 }

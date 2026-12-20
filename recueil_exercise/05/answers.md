@@ -655,3 +655,42 @@ void unique(std::vector<int>& v) {
 }
 ```
 
+#### 14-replace-value
+Ecrire une fonction C++ qui remplace toutes les valeurs paires d'un tableau d'entiers par une valeur donnée.
+
+Avec la fonction `to_string` de l'exercice 09, le code suivant
+
+```c
+int main() {
+   vector v { 1, 2, 3, 4, 3, 6, 4, 1, 2};
+   cout << to_string(v) << " -> ";
+   remplacer_valeurs_paires(v, 0);
+   cout << to_string(v) << endl;
+
+   vector a { 3, 4, 5, 6, 2, 4, 3};
+   cout << to_string(a) << " -> ";
+   remplacer_valeurs_paires(a, -1);
+   cout << to_string(a) << endl;
+}
+```
+
+Doit afficher
+
+```c
+[1, 2, 3, 4, 3, 6, 4, 1, 2] -> [1, 0, 3, 0, 3, 0, 0, 1, 0]
+[3, 4, 5, 6, 2, 4, 3] -> [3, -1, 5, -1, -1, -1, 3]
+```
+
+**Code**
+```c++
+void replace_even(std::vector<int>& v, const int value) {  
+    std::size_t ctr = 0;  
+    for (size_t i = 0; i < v.size(); ++i) {  
+        if (v[i]%2 == 1) {  
+            v[ctr] = value;  
+        }  
+        ++ctr;  
+    }  
+}
+```
+
