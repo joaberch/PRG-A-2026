@@ -694,3 +694,52 @@ void replace_even(std::vector<int>& v, const int value) {
 }
 ```
 
+#### 15-increase
+Ecrire une fonction C++ qui renvoie true si les éléments d'un tableau d'entiers sont ordonnés de manière strictement croissante et false dans le cas contraire. On admettra ici qu'un tableau vide ou à 1 seul élément est ordonné de manière strictement croissante.
+
+Le programme suivant
+
+```c
+int main() {
+   for (vector<int> const& v:
+           {vector<int>{1, 2, 3, 4, 6, 9},
+            {1, 2, 3, 4, 6, 5},
+            {1, 2, 3, 3, 4, 4},
+            {1},
+            {}})
+      cout << to_string(v)
+           << (est_strictement_croissant(v) ? " est" : " n'est pas")
+           << " strictement croissant" << endl;
+
+   array a { 2, 3, 5, 7, 11, 13};
+   cout << to_string(a)
+        << (est_strictement_croissant(a) ? " est" : " n'est pas")
+        << " strictement croissant" << endl;
+}
+```
+
+Doit afficher
+
+```
+[1, 2, 3, 4, 6, 9] est strictement croissant
+[1, 2, 3, 4, 6, 5] n'est pas strictement croissant
+[1, 2, 3, 3, 4, 4] n'est pas strictement croissant
+[1] est strictement croissant
+[] est strictement croissant
+[2, 3, 5, 7, 11, 13] est strictement croissant
+```
+
+**code**
+```c++
+bool increase(const std::vector<int>& v) {  
+    if (v.size() <= 1) return true;  
+    for (std::size_t i = 1; i < v.size(); ++i) {  
+        if (v.at(i) <= v.at(i-1)) {  
+            return false;  
+        }  
+    }  
+    return true;  
+}
+```
+
+
