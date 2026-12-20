@@ -916,3 +916,80 @@ void moyenne() {
 ```
 
 
+#### 19-matrices-vector
+En utilisant des alias de types de `std::array`, définissez les types `Matrix3x3` et `Vec3` ainsi que les fonctions `produit`, `to_string(Vec3)` et `to_string(Matrix3x3)` de sorte que le code suivant
+
+```c
+int main() {
+
+   Matrice3x3 m = {1, 1, 0, 0, 2, 0, 0, 0, 1};
+   Vec3 v = {1, 2, 3};
+   Vec3 w = produit(m,v);
+
+   cout << to_string(m) << " * "
+        << to_string(v) << " = "
+        << to_string(w) << endl;
+}
+```
+
+affiche
+
+```
+[[1, 1, 0]
+ [0, 2, 0]
+ [0, 0, 1]] * [1, 2, 3] = [3, 4, 3]
+```
+**code**
+```c++
+using Vec3 = std::array<int, 3>;  
+using Matrice3x3 = std::array<Vec3, 3>;  
+  
+std::string to_string(const Vec3& v) {  
+    std::stringstream s;  
+    s << "[";  
+  
+    for (std::size_t i = 0; i < v.size(); ++i) {  
+        if (i > 0) s << ", ";  
+        s << v[i];  
+    }  
+  
+    s << "]";  
+    return s.str();  
+}  
+  
+std::string to_string(const Matrice3x3& m) {  
+    std::stringstream s;  
+    s << "[";  
+  
+    for (std::size_t i = 0; i < m.size(); ++i) {  
+        if (i > 0) s << "\n ";  
+  
+        s << to_string(m[i]);  
+    }  
+  
+    s << "]";  
+    return s.str();  
+}  
+  
+Vec3 produit(const Matrice3x3& matrice, const Vec3& v) {  
+    Vec3 result {};  
+    for (std::size_t i = 0; i < 3; ++i) {  
+        for (std::size_t j = 0; j < 3; ++j) {  
+            result[i] += matrice[i][j] * v[j];  
+        }  
+    }  
+    return result;  
+}  
+  
+int main() {  
+    Matrice3x3 m = {1, 1, 0, 0, 2, 0, 0, 0, 1};  
+    Vec3 v = {1, 2, 3};  
+    Vec3 w = produit(m,v);  
+  
+    std::cout << to_string(m) << " * "  
+         << to_string(v) << " = "  
+         << to_string(w) << std::endl;  
+}
+```
+
+
