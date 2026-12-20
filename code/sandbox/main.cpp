@@ -761,16 +761,36 @@ std::string to_string(const std::vector<int>& v) {
     return s.str();
 }
 
+template <typename T>
+bool recherche(const T& v, const int e, const std::size_t begin, const std::size_t end) {
+    if (begin >= end) return false;
+
+    const std::size_t middle = begin + (end-begin)/2; //low middle
+    if (v[middle] == e) return true;
+
+    if (e<v[middle]) return recherche(v, e, begin, middle);
+    return recherche(v, e, middle+1, end);
+}
+
+template <typename T>
+bool recherche(const T& v, const int e) {
+    return recherche(v, e, 0, v.size());
+}
+
 int main() {
     for (std::vector<int> const& v:
-           {std::vector<int>{ 1, 2, 4, 1, 2, 5, 3, 6, 2, 1},
-            {1, 1, 1, 1, 1, 1},
-            {1, 2, 3, 4},
+           {std::vector<int>{1, 2, 3, 5, 7, 11, 13, 17},
+            {1, 3, 5, 7, 9, 11, 13, 15, 17},
+            {2, 4, 6, 8, 10, 12, 14, 16, 18},
+            {5, 10, 15, 20},
+            {11},
             {1},
             {}
-           })
-    std::cout << to_string(v) << " -> " << to_string(ensemble(v)) << std::endl;
-
-    const std::vector a {1, 3, 2, 4, 2, 1, 3};
-    std::cout << to_string(a) << " -> " << to_string(ensemble(a)) << std::endl;
+           }) {
+        for (int e: {3, 11, 15}) {
+            std::cout << to_string(v)
+                 << (recherche(v, e) ? " contient " : " ne contient pas ")
+                 << e << std::endl;
+        }
+    }
 }
