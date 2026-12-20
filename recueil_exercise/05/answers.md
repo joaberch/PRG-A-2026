@@ -566,3 +566,49 @@ void remove_middle(std::vector<int>& v) {
 ```
 
 
+#### 12-remove-value
+Sans faire usage de `vector::erase`, écrire une fonction C++ qui supprime tous les éléments égaux à une valeur donnée. L'ordre des éléments non supprimés doit être préservé.
+
+Avec la fonction `to_string` de l'exercice 09, le programme ci-dessous
+
+```c
+int main() {
+   for (vector<int> v: {vector<int>{},
+                        {2},
+                        {1, 2, 2, 2, 3, 1, 2, 4},
+                        {2, 3, 4, 3, 2, 1},
+                        {2, 2, 2},
+                        {5, 4, 3, 2, 1, 2}}) {
+      cout << to_string(v) << " -> ";
+      supprimer_valeur(v,2);
+      cout << to_string(v) << endl;
+   }
+}
+```
+
+doit afficher
+
+```
+[] -> []
+[2] -> []
+[1, 2, 2, 2, 3, 1, 2, 4] -> [1, 3, 1, 4]
+[2, 3, 4, 3, 2, 1] -> [3, 4, 3, 1]
+[2, 2, 2] -> []
+[5, 4, 3, 2, 1, 2] -> [5, 4, 3, 1]
+```
+
+**Code**
+```c++
+void remove_value(std::vector<int>& v, const int value) {  
+    std::size_t ctr = 0;  
+    for (size_t i = 0; i < v.size(); ++i) {  
+        if (v[i] != value) {  
+            v[ctr] = v[i];  
+            ++ctr;  
+        }  
+    }  
+    v.resize(ctr);  
+}
+```
+
+
