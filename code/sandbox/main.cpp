@@ -1,12 +1,14 @@
 #include <iostream>
+#include <string>
+
+std::string middle_string(const std::string& s) {
+    const std::size_t middle = s.length()/2;
+
+    if (s.length()%2 == 0) return s.substr(middle-1, 2);
+    return s.substr(middle, 1);
+}
 
 int main() {
-    std::cout << "Entrez un caractere :";
-    char input; std::cin >> input;
-
-    std::cout << "Code ASCII de '" << input << "'                   : " << static_cast<int>(input) << std::endl;
-    std::cout << "'" << input << "' est une lettre de l'alphabet    : " << std::boolalpha << isalpha(input) << std::endl;
-    std::cout << "'" <<input << "' est une lettre minuscule        : " << std::boolalpha << islower(input) << std::endl;
-    std::cout << "'" << input << "' est un chiffre                  : " << std::boolalpha << isdigit(input) << std::endl;
-    std::cout << "'" << input << "' est un caractere de ponctuation : " << std::boolalpha << ispunct(input) << std::endl;
+    const std::string a = "ABCDE";
+    std::cout << middle_string(a) << std::endl;
 }

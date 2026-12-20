@@ -1654,4 +1654,31 @@ s += to_string(1);
 PRG1
 ```
 
+#### 28-middle-char
+Ecrire une fonction C++ qui prend en paramètre une chaîne de caractères str (de type string) et qui retourne une chaîne de caractères (de type string) contenant :
+
+- le caractère médian de str, si str comporte un nombre impair de caractères
+- les 2 caractères médians de str, si str comporte un nombre pair de caractères
+
+Exemples  
+`milieu("ABC") renvoie "B"; milieu("ABCD") renvoie "BC"`
+**Code**
+```c++
+#include <iostream>  
+#include <string>  
+  
+std::string middle_string(const std::string& s) {  
+    const std::size_t middle = s.length()/2;  
+  
+    if (s.length()%2 == 0) return s.substr(middle-1, 2);  
+    return s.substr(middle, 1);  
+}  
+  
+int main() {  
+    const std::string a = "ABCDE";  
+    std::cout << middle_string(a) << std::endl;  
+}
+```
+
+
 
