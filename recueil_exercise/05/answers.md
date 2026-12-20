@@ -1255,4 +1255,159 @@ std::string (int nombre, char charactere)
 ```
 
 
+#### 24-assign-append-concat
+**TODO - bon pour la révision**
+Indiquer ce que va afficher chacune des séquences d'instructions suivantes :
+
+_Il se peut qu'une séquence provoque une erreur à la compilation ou à l'exécution, voire ait un comportement indéfini. Le cas échéant, répondez "Erreur à la compilation", "Erreur à l'exécution" ou "Comportement indéfini"_
+
+1. 
+```c
+string s1 = "ABC";
+string s2;
+s2.assign(s1, 2, 3);
+cout << '|' << s2 << '|' << endl;
+--
+|C|
+
+```
+
+2. 
+```c
+string s1 = "ABC";
+string s2;
+s2.assign(s1, 3, 2);
+cout << '|' << s2 << '|' << endl;
+--
+||
+
+```
+
+3. 
+```c
+string s;
+s.assign("ABC", 2);
+cout << '|' << s << '|' << endl;
+--
+|AB|
+
+```
+
+4. 
+```c
+string s;
+s.assign(2, 65);
+cout << '|' << s << '|' << endl;
+--
+|AA|
+
+```
+
+5. 
+```c
+string s;
+s.assign(4, '\101');
+cout << '|' << s << '|' << endl;
+--
+|AAAA|
+```
+- Spécifie que c'est le octal, en décimal vaut 65 donc `A`
+
+6. 
+```c
+string s;
+s.assign(4, '\x42');
+cout << '|' << s << '|' << endl;
+--
+|BBBB|
+
+```
+- Spécifie que c'est de l'hexadécimal en décimal vaut 66 donc `B`
+
+7. 
+```c
+string s = string("A") + string("BC");
+cout << '|' << s << '|' << endl;
+--
+|ABC|
+
+```
+
+8. 
+```c
+string s = string("A") + "BC";
+cout << '|' << s << '|' << endl;
+--
+|ABC|
+
+```
+
+9. 
+```c
+string s = 'A' + string("BC");
+cout << '|' << s << '|' << endl;
+--
+|ABC|
+
+```
+
+10. 
+```c
+string s = "A" + "BC";
+cout << '|' << s << '|' << endl;
+--
+Erreur
+```
+
+11. 
+```c
+string s = "AB";
+s += 'C';
+cout << '|' << s << '|' << endl;
+|ABC|
+
+```
+
+12. 
+```c
+string s1 = "";
+string s2 = "123";
+s1.append(s2);
+cout << '|' << s1 << '|' << endl;
+--
+|123|
+
+```
+
+13. 
+```c
+string s1 = "";
+string s2 = "123";
+s1.append(s2, 1, 3);
+cout << '|' << s1 << '|' << endl;
+--
+|23|
+
+```
+
+14. 
+```c
+string s;
+s.append("123", 2);
+cout << '|' << s << '|' << endl;
+--
+|12|
+
+```
+
+15. 
+```c
+string s;
+s.append(2, '2');
+cout << '|' << s << '|' << endl;
+--
+|22|
+
+```
+
 
