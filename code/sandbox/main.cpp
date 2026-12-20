@@ -1,22 +1,20 @@
 #include <iostream>
 #include <string>
 
-bool isPalindrome(const std::string& s) {
-    bool check = true;
-    for (std::size_t i = 0; i < s.length()/2; i++) {
-        if (s.at(i) != s.at(s.length()-i-1)) check = false;
-    }
-    return check;
+int find_occurences(const std::string& s, const std::string& t, int occurences) {
+    const std::size_t pos = s.find(t);
+    if (pos == std::string::npos) return occurences;
+    return find_occurences(s.substr(pos+1), t, ++occurences);
 }
 
 int main() {
-    std::string input;
+    std::cout << "Entrez une chaine de caracteres : ";
+    std::string s;
+    getline(std::cin, s);
 
-    while (input != "quitter") {
-        std::cout << "Entrez un mot (ou 'quitter' pour sortir) :";
-        std::cin >> input;
-        if (input == "quitter") break;
+    std::cout << "Entrez la suite de caracteres a compter : ";
+    std::string t;
+    getline(std::cin, t);
 
-        std::cout << "Le mot '" << input << "' " << (isPalindrome(input) ? "est" : "n'est pas") << " un palindrome.\n";
-    }
+    std::cout << "La suite de caracteres " << t << " apparait " << find_occurences(s, t, 0) << " fois dans la chaine " << s << std::endl;
 }
