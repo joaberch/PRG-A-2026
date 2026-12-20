@@ -1903,4 +1903,32 @@ int main() {
 }
 ```
 
+#### 34-address
+Ecrire un programme C++ qui, après avoir demandé à l'utilisateur de saisir (sur la même ligne) un nom et un numéro de rue, affiche séparément à l'écran, d'une part le nom de la rue, d'autre part le numéro de la rue.
+
+Exemple d'exécution
+
+```
+Entrez le nom et le numero de la rue : Impasse des Acacias 24a
+
+Le nom de la rue est : Impasse des Acacias
+Le no de la rue est  : 24a
+```
+
+**NB** Le cas des noms de rues contenant des chiffres (p. ex. Avenue du 1er Mars) n'est pas à traiter ici.
+**code**
+```c++
+#include <iostream>  
+#include <string>  
+  
+int main() {  
+    std::cout << "Entrez le nom et le numero de la rue :";  
+    std::string s;  
+    getline(std::cin, s);  
+    std::cout << "Le nom de la rue est : " << s.substr(0, s.find_last_of(' ')) << std::endl;  
+    std::cout << "Le no de la rue est  : " << s.substr(s.find_last_of(' ')) << std::endl;  
+}
+```
+
+
 
