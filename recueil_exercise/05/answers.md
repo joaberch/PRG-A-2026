@@ -1068,4 +1068,71 @@ int main() {
 }
 ```
 
+#### 21-olympique-medaille
+Soit le tableau suivant, donnant le nombre de médailles d'or, d'argent et de bronze obtenues par pays en patinage aux Jeux olympiques d'hiver.
+
+|Pays|Or|Argent|Bronze|
+|---|:-:|:-:|:-:|
+|Allemagne|0|0|2|
+|Canada|1|0|1|
+|Chine|1|2|0|
+|Corée|1|0|0|
+|Etats-Unis|2|1|1|
+|Japon|0|1|1|
+|Russie|0|1|0|
+
+Ecrire un programme C++ mettant à disposition :
+
+- une fonction retournant le nombre total de médailles obtenues par un pays donné
+- une fonction retournant le nombre total de médailles d'un type donné obtenues par l'ensemble des pays (par ex le nombre total de médailles d'or obtenues par l'ensemble des pays)
+- … et bien sûr une fonction _main_ permettant de tester les 2 fonctions précédentes.
+
+**NB** Le tableau des médailles ci-dessus est à implémenter sous la forme d'un array bidimensionnel (2D).  
+Utilisez intensément les alias de type pour clarifier votre code.
+**code**
+```c++
+#include <array>  
+#include <iostream>  
+  
+using Country = std::array<int, 3>;  
+using Medals = std::array<Country, 7>;  
+  
+int total_medal(const Medals& m, const std::size_t country) {  
+    int total = 0;  
+    for (auto e : m) {  
+        total += e.at(country);  
+    }  
+    return total;  
+}  
+  
+int total_type(const Medals& m, const std::size_t type) {  
+    int total = 0;  
+    for (const auto& e : m) {  
+        total += e.at(type);  
+    }  
+    return total;  
+}  
+  
+int main() {  
+    const Medals medals = {  
+        {  
+            {0,0,2}, //germany  
+            {1,0,1}, //canada  
+            {1,2,0}, //china  
+            {1,0,0}, //korea  
+            {2,1,1}, //us  
+            {0,1,1}, //japan  
+            {0,1,0} //russia  
+        }  
+    };  
+    try {  
+        std::cout << total_medal(medals, 2) << std::endl;  
+        std::cout << total_type(medals, 2) << std::endl;  
+    } catch (const std::exception& e) {  
+        std::cerr << e.what() << std::endl;  
+    }  
+}
+```
+
+
 
