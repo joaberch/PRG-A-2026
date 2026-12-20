@@ -993,3 +993,79 @@ int main() {
 ```
 
 
+#### 20-char-matrices
+Ecrire un programme C++ qui crée un objet de la classe vector permettant de stocker une matrice (irrégulière) de caractères et de l'afficher. Le programme principal est
+
+```c
+int main() {
+   Matrice m = creer();
+   afficher(m);
+}
+```
+
+avec vos définitions de `Matrice`, `creer` et `afficher`, il doit afficher
+
+```
+abcdefghijklmnopqrstuvwxyz
+abcdefghijklmnopqrstuvwxy
+abcdefghijklmnopqrstuvwx
+abcdefghijklmnopqrstuvw
+abcdefghijklmnopqrstuv
+abcdefghijklmnopqrstu
+abcdefghijklmnopqrst
+abcdefghijklmnopqrs
+abcdefghijklmnopqr
+abcdefghijklmnopq
+abcdefghijklmnop
+abcdefghijklmno
+abcdefghijklmn
+abcdefghijklm
+abcdefghijkl
+abcdefghijk
+abcdefghij
+abcdefghi
+abcdefgh
+abcdefg
+abcdef
+abcde
+abcd
+abc
+ab
+a
+```
+**code**
+```c++
+#include <iostream>  
+#include <ostream>  
+#include <vector>  
+  
+using Matrice = std::vector<std::vector<char>>;  
+  
+Matrice creer() {  
+    Matrice m;  
+    for (int i = 0; i<26;++i) {  
+        std::vector<char> row;  
+        for (int j = 26-i; j>0; --j) {  
+            row.push_back(static_cast<char>(97 + 26 -j));  
+        }  
+        m.push_back(row);  
+    }  
+    return m;  
+}  
+  
+void afficher(const Matrice& m) {  
+    for (const auto& e : m) {  
+        for (const auto& c : e) {  
+            std::cout << c;  
+        }  
+        std::cout << std::endl;  
+    }  
+}  
+  
+int main() {  
+    const Matrice m = creer();  
+    afficher(m);  
+}
+```
+
+
