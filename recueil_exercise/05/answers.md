@@ -1787,4 +1787,84 @@ int main() {
 }
 ```
 
+#### 31-name-acronym
+Ecrire un programme C++ qui après avoir demandé à l'utilisateur de saisir son prénom et son nom (sur la même ligne), affiche à l'écran son prénom, son nom ainsi que son acronyme. **NB** L'acronyme s'obtient en concaténant la première lettre du prénom, la première lettre du nom et la dernière lettre du nom, le tout mis entièrement en majuscules. IMPORTANT On supposera :
+
+- que l'utilisateur n'entre qu'un seul prénom et qu'un seul nom
+- que le nom ne contient aucun espace blanc
+
+Il n'est pas demandé ici de tenir compte des cas où l'utilisateur n'entrerait que son prénom, que son nom, voire ni son prénom, ni son nom.
+
+Exemple d'exécution
+
+```
+Entrez votre prenom et votre nom : Alexandre Dumas
+
+Votre prenom est   : Alexandre
+Votre nom est      : Dumas
+Votre acronyme est : ADS
+```
+**code**
+```c++
+#include <iostream>  
+#include <string>  
+  
+int main() {  
+    std::cout << "Entrez votre prenom et votre nom :";  
+    std::string firstname; std::cin >> firstname;  
+    std::string lastname; std::cin >> lastname;  
+  
+    std::cout << "Votre prenom est   : " << firstname << std::endl;  
+    std::cout << "Votre nom est      : " << lastname << std::endl;  
+    std::cout << "Votre acronyme est : " << static_cast<char>(toupper(firstname[0]))  
+    << static_cast<char>(toupper(lastname[0]))  
+    << static_cast<char>(toupper(lastname[lastname.size()-1])) << std::endl;  
+}
+```
+
+#### 32-palindrome
+Écrivez un programme C++ qui lit un mot depuis le clavier, le stocke dans une chaîne de caractères, et vérifie si le mot est un palindrome. Un palindrome se lit de la même manière de gauche à droite et de droite à gauche. Voici des exemples de palindromes : 'radar', 'kayak', et 'sos'. Modifiez le programme pour qu'il lise et vérifie continuellement des mots.
+
+PS. Nous ne considérons pas ici les caractères accentués.
+
+Pensez à organiser votre code avec les fonctions.
+
+Exemple d'exécution
+
+```
+Entrez un mot (ou 'quitter' pour sortir) : sos
+Le mot 'sos' est un palindrome.
+Entrez un mot (ou 'quitter' pour sortir) : kayak
+Le mot 'kayak' est un palindrome.
+Entrez un mot (ou 'quitter' pour sortir) : heig-vd
+Le mot 'heig-vd' n'est pas un palindrome.
+Entrez un mot (ou 'quitter' pour sortir) : quitter
+Fermeture du programme. Au revoir !
+```
+**code**
+```c++
+#include <iostream>  
+#include <string>  
+  
+bool isPalindrome(const std::string& s) {  
+    bool check = true;  
+    for (std::size_t i = 0; i < s.length()/2; i++) {  
+        if (s.at(i) != s.at(s.length()-i-1)) check = false;  
+    }  
+    return check;  
+}  
+  
+int main() {  
+    std::string input;  
+  
+    while (input != "quitter") {  
+        std::cout << "Entrez un mot (ou 'quitter' pour sortir) :";  
+        std::cin >> input;  
+        if (input == "quitter") break;  
+  
+        std::cout << "Le mot '" << input << "' " << (isPalindrome(input) ? "est" : "n'est pas") << " un palindrome.\n";  
+    }  
+}
+```
+
 

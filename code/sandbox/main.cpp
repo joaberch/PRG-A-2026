@@ -1,12 +1,22 @@
 #include <iostream>
 #include <string>
 
-int main() {
-    std::cout << "Entrez un nombre entier >= 0 :";
-    std::string input; std::cin >> input;
+bool isPalindrome(const std::string& s) {
+    bool check = true;
+    for (std::size_t i = 0; i < s.length()/2; i++) {
+        if (s.at(i) != s.at(s.length()-i-1)) check = false;
+    }
+    return check;
+}
 
-    std::cout << "\nNombre saisi       : " << input << std::endl;
-    std::cout << "Nombre de chiffres : " << input.length() << std::endl;
-    std::cout << "Premier chiffre    : " << input.at(0) << std::endl;
-    std::cout << "Dernier chiffre    : " << input.at(input.length() - 1) << std::endl;
+int main() {
+    std::string input;
+
+    while (input != "quitter") {
+        std::cout << "Entrez un mot (ou 'quitter' pour sortir) :";
+        std::cin >> input;
+        if (input == "quitter") break;
+
+        std::cout << "Le mot '" << input << "' " << (isPalindrome(input) ? "est" : "n'est pas") << " un palindrome.\n";
+    }
 }
