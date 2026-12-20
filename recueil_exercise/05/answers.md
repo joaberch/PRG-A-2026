@@ -1135,4 +1135,39 @@ int main() {
 ```
 
 
+#### 22-char
+Ecrire un programme C++ qui, après avoir demandé à l'utilisateur de saisir un caractère, détermine / affiche à l'écran si ce caractère :
+
+1. est une lettre de l'alphabet
+2. est une lettre minuscule de l'alphabet
+3. est un chiffre
+4. est un symbole de ponctuation
+
+Un exemple d'exécution :
+
+```
+Entrez un caractere : a
+
+Code ASCII de 'a'                   : 97
+'a' est une lettre de l'alphabet    : vrai
+'a' est une lettre minuscule        : vrai
+'a' est un chiffre                  : faux
+'a' est un caractere de ponctuation : faux
+```
+**code**
+```c++
+#include <iostream>  
+  
+int main() {  
+    std::cout << "Entrez un caractere :";  
+    char input; std::cin >> input;  
+  
+    std::cout << "Code ASCII de '" << input << "'                   : " << static_cast<int>(input) << std::endl;  
+    std::cout << "'" << input << "' est une lettre de l'alphabet    : " << std::boolalpha << isalpha(input) << std::endl;  
+    std::cout << "'" <<input << "' est une lettre minuscule        : " << std::boolalpha << islower(input) << std::endl;  
+    std::cout << "'" << input << "' est un chiffre                  : " << std::boolalpha << isdigit(input) << std::endl;  
+    std::cout << "'" << input << "' est un caractere de ponctuation : " << std::boolalpha << ispunct(input) << std::endl;  
+}
+```
+
 
