@@ -1930,5 +1930,43 @@ int main() {
 }
 ```
 
+#### 35-name-acronym-2
+Ecrire un programme C++ qui après avoir demandé à l'utilisateur de saisir son prénom et son nom (sur la même ligne), affiche à l'écran son prénom, son nom ainsi que son acronyme. **NB** L'acronyme s'obtient en concaténant la première lettre du prénom, la première lettre du nom et la dernière lettre du nom, le tout mis entièrement en majuscules.
+
+**IMPORTANT**
+
+- On supposera que l'utilisateur n'entre qu'un seul prénom.
+- Il est demandé de tenir compte des cas où le **nom serait constitué de plusieurs mots**
+
+Il n'est pas demandé ici de tenir compte des cas où l'utilisateur n'entrerait que son prénom, que son nom, voire ni son prénom, ni son nom.
+
+Exemple d'exécution
+
+```
+Entrez votre prenom et votre nom : Ludwig van Beethoven
+
+Votre prenom est   : Ludwig
+Votre nom est      : van Beethoven
+Votre acronyme est : LVN
+
+Entrez votre prenom et votre nom : Valery Giscard d'Estaing 
+
+Votre prenom est   : Valery
+Votre nom est      : Giscard d'Estaing 
+Votre acronyme est : VGG
+```
+**code**
+```c++
+#include <iostream>  
+#include <string>  
+  
+int main() {  
+    std::cout << "Entrez votre prenom et votre nom : ";  
+    std::string s;  
+    getline(std::cin, s);  
+    std::cout << "Votre prenom est   : " << s.substr(0, s.find(' ')) << std::endl;  
+    std::cout << "Votre nom est      : " << s.substr(s.find(' ')+1) << std::endl;  
+}
+```
 
 
