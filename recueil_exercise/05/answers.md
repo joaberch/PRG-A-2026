@@ -612,3 +612,46 @@ void remove_value(std::vector<int>& v, const int value) {
 ```
 
 
+#### 13-unique
+Sans faire usage de `vector::erase`, écrire une fonction C++ qui supprime tout élément égal à l'élément qui les précède dans le `vector`. Avec la fonction `to_string` de l'exercice 09, le programme ci-dessous
+
+```c
+int main() {
+   for (vector<int> v: {vector<int>{},
+                        {2},
+                        {1, 2, 2, 2, 3, 1, 2, 4},
+                        {2, 3, 3, 2, 2, 1},
+                        {2, 2, 2},
+                        {5, 4, 4, 3, 2, 2, 2, 3}}) {
+      cout << to_string(v) << " -> ";
+      rendre_unique(v);
+      cout << to_string(v) << endl;
+   }
+}
+```
+
+doit afficher
+
+```
+[] -> []
+[2] -> [2]
+[1, 2, 2, 2, 3, 1, 2, 4] -> [1, 2, 3, 1, 2, 4]
+[2, 3, 3, 2, 2, 1] -> [2, 3, 2, 1]
+[2, 2, 2] -> [2]
+[5, 4, 4, 3, 2, 2, 2, 3] -> [5, 4, 3, 2, 3]
+```
+
+**code**
+```c++
+void unique(std::vector<int>& v) {  
+    std::size_t ctr = 1;  
+    for (size_t i = 1; i < v.size(); ++i) {  
+        if (v[i] != v[i-1]) {  
+            v[ctr] = v[i];  
+            ++ctr;  
+        }  
+    }  
+    v.resize(ctr);  
+}
+```
+
