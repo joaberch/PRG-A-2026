@@ -777,20 +777,33 @@ bool recherche(const T& v, const int e) {
     return recherche(v, e, 0, v.size());
 }
 
-int main() {
-    for (std::vector<int> const& v:
-           {std::vector<int>{1, 2, 3, 5, 7, 11, 13, 17},
-            {1, 3, 5, 7, 9, 11, 13, 15, 17},
-            {2, 4, 6, 8, 10, 12, 14, 16, 18},
-            {5, 10, 15, 20},
-            {11},
-            {1},
-            {}
-           }) {
-        for (int e: {3, 11, 15}) {
-            std::cout << to_string(v)
-                 << (recherche(v, e) ? " contient " : " ne contient pas ")
-                 << e << std::endl;
-        }
+void moyenne() {
+    constexpr float exitProgram = 0;
+
+    std::vector<float> v;
+    float input = -1;
+    std::cout << "Entrez la liste de vos notes, 0 pour quitter :\n";
+    while (input != exitProgram) {
+        std::cin >> input;
+        if (input == exitProgram) break;
+        v.push_back(input);
     }
+    std::cout << "nb de notes saisies = " << v.size() << std::endl;
+
+    if (v.empty()) {
+        std::cout << "Aucune note saisie.\n";
+        return;
+    }
+
+    float moyenne = 0;
+    for (const auto e : v) {
+        moyenne += e;
+    }
+    moyenne /= float(v.size());
+    std::cout << std::fixed << std::setprecision(2);
+    std::cout << "La moyenne des notes saisies = " << moyenne << std::endl;
+}
+
+int main() {
+    moyenne();
 }

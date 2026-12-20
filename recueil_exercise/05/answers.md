@@ -869,3 +869,50 @@ bool recherche(const T& v, const int e) {
 ```
 
 
+#### 18-moyenne
+Ecrire un programme C++ qui :
+
+1. demande à l'utilisateur de saisir une série de notes
+2. calcule la moyenne de ces notes
+3. affiche la moyenne de ces notes avec 2 chiffres après la virgule
+
+Exemple d'exécution :
+
+```
+Entrez la liste de vos notes, 0 pour quitter :
+5 6 5.5
+4 3.5 0
+nb de notes saisies = 5
+La moyenne des notes saisies = 4.80
+```
+**code**
+```c++
+void moyenne() {  
+    constexpr float exitProgram = 0;  
+  
+    std::vector<float> v;  
+    float input = -1;  
+    std::cout << "Entrez la liste de vos notes, 0 pour quitter :\n";  
+    while (input != exitProgram) {  
+        std::cin >> input;  
+        if (input == exitProgram) break;  
+        v.push_back(input);  
+    }  
+    std::cout << "nb de notes saisies = " << v.size() << std::endl;  
+  
+    if (v.empty()) {  
+        std::cout << "Aucune note saisie.\n";  
+        return;  
+    }  
+      
+    float moyenne = 0;  
+    for (const auto e : v) {  
+        moyenne += e;  
+    }  
+    moyenne /= float(v.size());  
+    std::cout << std::fixed << std::setprecision(2);  
+    std::cout << "La moyenne des notes saisies = " << moyenne << std::endl;  
+}
+```
+
+
