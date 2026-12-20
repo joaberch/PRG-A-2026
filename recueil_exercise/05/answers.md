@@ -1170,4 +1170,89 @@ int main() {
 }
 ```
 
+#### 23-string-constructor
+**TODO - bon pour la révision**
+Indiquer ce que va afficher chacune des séquences d'instructions suivantes :
+
+_Il se peut qu'une séquence provoque une erreur à la compilation ou à l'exécution, voire ait un comportement indéfini. Le cas échéant, répondez "Erreur à la compilation", "Erreur à l'exécution" ou "Comportement indéfini"_
+
+```c
+string s1 = "ABC";
+string s2(s1, 1);
+cout << '|' << s2 << '|' << endl;
+--
+|BC|
+
+```
+- (string, position)
+
+```c
+string s1 = "ABC";
+string s2(s1, 2, 3);
+cout << '|' << s2 << '|' << endl;
+--
+|C|
+
+```
+- (string, position, longueur)
+
+```c
+string s1 = "ABC";
+string s2(s1, 3, 2);
+cout << '|' << s2 << '|' << endl;
+--
+||
+
+```
+
+```c
+string s1 = "ABC";
+string s2(s1, 4, 1);
+cout << '|' << s2 << '|' << endl;
+--
+Erreur
+
+```
+
+```c
+string s("ABC", 3);
+cout << '|' << s << '|' << endl;
+--
+|ABC|
+
+```
+
+```c
+string s("ABC", 4);
+cout << '|' << s << '|' << endl;
+--
+|ABC\0|
+
+```
+
+```c
+string s("ABC", 5);
+cout << '|' << s << '|' << endl;
+--
+Indéfini
+
+```
+
+```c
+string s(3, 'A');
+cout << '|' << s << '|' << endl;
+--
+|AAA|
+```
+**Analyse :**
+Il y a 3 constructeurs différents
+```c++
+std::string (std::string str, int position, int longueur=tout)
+
+std::string (char*, int longueur)
+
+std::string (int nombre, char charactere)
+```
+
+
 
