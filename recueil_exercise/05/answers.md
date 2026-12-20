@@ -1681,4 +1681,79 @@ int main() {
 ```
 
 
+#### 29-roman-number
+_Wikipédia_ La numération romaine est un système de numération additive utilisé par les Romains de l'Antiquité. Les chiffres romains sont représentés à l'aide de symboles combinés entre eux, notamment par les signes I, V, X, L, C, D et M, représentant respectivement les nombres 1, 5, 10, 50, 100, 500 et 1000.
+
+Un nombre écrit en chiffres romains se lit de gauche à droite. En première approximation, sa valeur se détermine en faisant la somme des valeurs individuelles de chaque symbole, sauf quand l'un des symboles précède un symbole de valeur supérieure; dans ce cas, on soustrait la valeur du premier symbole au deuxième.
+
+Exemple : `XIV = X + IV = 10 + (5 - 1) = 14`
+
+En s'inspirant de ce qui précède, on demande ici d'écrire une fonction permettant de convertir un nombre romain (supposé correct) en entier décimal.
+
+Ecrire également un petit programme de test (main) permettant de vérifier le bon fonctionnement de votre fonction de conversion.
+
+```
+ "I" = 1
+ "II" = 2
+ "III" = 3
+ "IV" = 4
+ "V" = 5
+ "VI" = 6
+ "VII" = 7
+ "VIII" = 8
+ "IX" = 9
+ "X" = 10
+ "MMMMDCCCLXXXVIII" = 4888
+```
+**code**
+```c++
+#include <iostream>  
+#include <string>  
+#include <climits>  
+  
+int romanNbr(const std::string& s) {  
+    int total = 0;  
+    int beforeNbr = INT_MAX;  
+  
+    for (const auto e : s) {  
+        int newNbr = 0; //dont support invalid roman nbr  
+        switch (e) {  
+            case 'M':  
+                newNbr = 1000;  
+                break;  
+            case 'D':  
+                newNbr = 500;  
+                break;  
+            case 'C':  
+                newNbr = 100;  
+                break;  
+            case 'L':  
+                newNbr = 50;  
+                break;  
+            case 'X':  
+                newNbr = 10;  
+                break;  
+            case 'V':  
+                newNbr = 5;  
+                break;  
+            case 'I':  
+                newNbr = 1;  
+                break;  
+            default:  
+                std::cout << e << " n'est pas considéré.\nLe résultat est indéfini.\n";  
+                break;  
+        }  
+        if (beforeNbr < newNbr) { total -= 2*beforeNbr; }  
+        total += newNbr;  
+        beforeNbr = newNbr;  
+    }  
+    return total;  
+}  
+  
+int main() {  
+    const std::string a = "MMMMDCCCLXXXVIII";  
+    std::cout << romanNbr(a);  
+}
+```
+
 
