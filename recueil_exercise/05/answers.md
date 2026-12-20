@@ -1410,4 +1410,164 @@ cout << '|' << s << '|' << endl;
 
 ```
 
+#### 25-access-substr
+**TODO - bon exo pour la révision**
+Indiquer ce que va afficher chacune des séquences d'instructions suivantes :
+
+_Il se peut qu'une séquence provoque une erreur à la compilation ou à l'exécution, voire ait un comportement indéfini. Le cas échéant, répondez "Erreur à la compilation", "Erreur à l'exécution" ou "Comportement indéfini"_
+
+1. 
+```c
+string s = "ABC";
+cout << '|' << s[1] << '|' << endl;
+--
+|B|
+
+```
+
+2. 
+```c
+string s1 = "ABC";
+string s2 = s1[1];
+cout << '|' << s2 << '|' << endl;
+--
+Erreur
+```
+- Pas de constructeur avec un `char`
+
+3. 
+```c
+string s1 = "ABC";
+string s2;
+s2 = s1[1];
+cout << '|' << s2 << '|' << endl;
+--
+|B|
+
+```
+
+4. 
+```c
+string s = "ABC";
+cout << '|' << s[3] << '|' << endl;
+--
+| |
+
+```
+- Techniquement `|\0|` mais invisible
+
+5. 
+```c
+string s = "ABC";
+cout << '|' << s[4] << '|' << endl;
+--
+Comportement indéfini
+```
+- Car `out_of_range`
+
+6. 
+```c
+string s = "ABC";
+cout << '|' << s.at(3) << '|' << endl;
+--
+Erreur
+```
+- Car le `.at` fait la vérification et ne prend pas `\0` en compte
+
+7. 
+```c
+string s;
+cout << s.length() << endl;
+--
+0
+
+```
+
+8. 
+```c
+string s = "ABC";
+cout << s.length() << endl;
+--
+3
+
+```
+
+9. 
+```c
+string s = "ABC";
+cout << s.size() << endl;
+--
+3
+
+```
+
+10. 
+```c
+string s = "ABC";
+s.resize(5);
+cout << '|' << s << '|' << endl;
+--
+|ABC  |
+
+```
+- Techniquement `|ABC\0\0|`
+
+11. 
+```c
+string s = "ABC";
+s.resize(2, 'x');
+cout << '|' << s << '|' << endl;
+--
+|AB|
+
+```
+- On veut que 2 `char`, s'il faut en rajouter on ajoute `x`
+
+12. 
+```c
+string s = "ABC";
+s.resize(4, 'x');
+cout << '|' << s << '|' << endl;
+--
+|ABCx|
+
+```
+- On veut que 4 `char`, s'il faut en rajouter on ajoute `x`
+
+13. 
+```c
+string s = "ABCDE";
+cout << '|' << s.substr(1, 2) << '|' << endl;
+--
+|BC|
+
+```
+
+14. 
+```c
+string s = "ABCDE";
+cout << '|' << s.substr(0, 10) << '|' << endl;
+--
+|ABCDE|
+
+```
+
+15. 
+```c
+string s = "ABCDE";
+cout << '|' << s.substr(3) << '|' << endl;
+--
+|DE|
+
+```
+- On spécifie à partir de la position 3
+- Dans l'idée le constructeur : `subst(int position=0; int longueur=tout)`
+
+```c
+string s = "ABCDE";
+cout << '|' << s.substr() << '|' << endl;
+--
+|ABCDE|
+```
+
 
