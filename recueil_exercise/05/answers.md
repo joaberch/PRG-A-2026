@@ -743,3 +743,57 @@ bool increase(const std::vector<int>& v) {
 ```
 
 
+#### 16-ensemble
+Ecrire une fonction C++ qui renvoie retourne un tableau contenant les mêmes éléments que le tableau reçu en paramètre, mais sans aucune duplication.
+
+Le programme suivant
+
+```c
+int main() {
+   for (vector<int> const& v:
+           {vector<int>{ 1, 2, 4, 1, 2, 5, 3, 6, 2, 1},
+            {1, 1, 1, 1, 1, 1},
+            {1, 2, 3, 4},
+            {1},
+            {}
+           })
+      cout << to_string(v) << " -> " << to_string(ensemble(v)) << endl;
+
+   array a {1, 3, 2, 4, 2, 1, 3};
+   cout << to_string(a) << " -> " << to_string(ensemble(a)) << endl;
+}
+```
+
+Doit afficher
+
+```
+[1, 2, 4, 1, 2, 5, 3, 6, 2, 1] -> [1, 2, 4, 5, 3, 6]
+[1, 1, 1, 1, 1, 1] -> [1]
+[1, 2, 3, 4] -> [1, 2, 3, 4]
+[1] -> [1]
+[] -> []
+[1, 3, 2, 4, 2, 1, 3] -> [1, 3, 2, 4]
+```
+**code**
+```c++
+std::vector<int> ensemble(const std::vector<int>& v) {  
+    if (v.empty()) return {};  
+  
+    std::vector<int> r;  
+  
+    for (int i : v) {  
+        bool newNumber = true;  
+        for (int j : r) {  
+            if (i==j) {  
+                newNumber = false;  
+            }  
+        }  
+        if (newNumber) {  
+            r.push_back(i);  
+        }  
+    }  
+    return r;  
+}
+```
+
+

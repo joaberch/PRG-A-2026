@@ -668,18 +668,6 @@ void vectors() {
     std::cout << "e = a^a = " << to_string(e) << std::endl;
 }
 
-std::string to_string(const std::vector<int>& v) {
-    if (v.size()==0) return "[]";
-    if (v.size()==1) return std::format("[{}]", v.at(0));
-    std::stringstream s;
-    s << "[" << v.front() << ", ";
-    for (size_t i = 1; i < v.size()-1; ++i) {
-        s << v.at(i) << ", ";
-    }
-    s << v.back() << "]";
-    return s.str();
-}
-
 void rotate_right(std::vector<int>& v) {
     std::vector<int> r;
     r.push_back(v.back());
@@ -742,19 +730,47 @@ bool increase(const std::vector<int>& v) {
     return true;
 }
 
+std::vector<int> ensemble(const std::vector<int>& v) {
+    if (v.empty()) return {};
+
+    std::vector<int> r;
+
+    for (int i : v) {
+        bool newNumber = true;
+        for (int j : r) {
+            if (i==j) {
+                newNumber = false;
+            }
+        }
+        if (newNumber) {
+            r.push_back(i);
+        }
+    }
+    return r;
+}
+
+std::string to_string(const std::vector<int>& v) {
+    if (v.empty()) return "[]";
+    if (v.size()==1) return std::format("[{}]", v.at(0));
+    std::stringstream s;
+    s << "[" << v.front() << ", ";
+    for (size_t i = 1; i < v.size()-1; ++i) {
+        s << v.at(i) << ", ";
+    }
+    s << v.back() << "]";
+    return s.str();
+}
+
 int main() {
     for (std::vector<int> const& v:
-           {std::vector<int>{1, 2, 3, 4, 6, 9},
-            {1, 2, 3, 4, 6, 5},
-            {1, 2, 3, 3, 4, 4},
+           {std::vector<int>{ 1, 2, 4, 1, 2, 5, 3, 6, 2, 1},
+            {1, 1, 1, 1, 1, 1},
+            {1, 2, 3, 4},
             {1},
-            {}})
-        std::cout << to_string(v)
-             << (increase(v) ? " est" : " n'est pas")
-             << " strictement croissant" << std::endl;
+            {}
+           })
+    std::cout << to_string(v) << " -> " << to_string(ensemble(v)) << std::endl;
 
-    std::vector a { 2, 3, 5, 7, 11, 13};
-    std::cout << to_string(a)
-         << (increase(a) ? " est" : " n'est pas")
-         << " strictement croissant" << std::endl;
+    const std::vector a {1, 3, 2, 4, 2, 1, 3};
+    std::cout << to_string(a) << " -> " << to_string(ensemble(a)) << std::endl;
 }
