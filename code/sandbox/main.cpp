@@ -5,9 +5,9 @@
 #include <vector>
 
 void removeFromVector(std::vector<int>& vec, const std::size_t pos) {
-    if (vec.empty()) throw std::runtime_error("vector is empty");
-    if (pos>=vec.size()) throw std::overflow_error("position out of range");
-    vec.erase(vec.begin() + pos);
+    if (vec.empty()) throw std::out_of_range("vector is empty");
+    if (pos>=vec.size()) throw std::out_of_range("position out of range");
+    vec.erase(vec.begin() + pos); //TODO - check overflow
 }
 
 int main() {

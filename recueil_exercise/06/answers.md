@@ -209,6 +209,7 @@ int sommeNPremiersEntiers(const int n) {
 ```
 
 #### 03-vector-erase
+**TODO - bon exo pour la révision (uniquement pourquoi utiliser une erreur et pas l'autre car on est pas en Go**
 Écrire une fonction C++ pour supprimer un élément d'une position donnée dans un tableau std::vector. La fonction doit lever une(des) exception(s) en cas de problème(s) empêchant la suppression.
 
 ```c
@@ -225,9 +226,9 @@ _NB_ L'exercice doit être résolu en utilisant exclusivement une(des) exception
 #include <vector>  
   
 void removeFromVector(std::vector<int>& vec, const std::size_t pos) {  
-    if (vec.empty()) throw std::runtime_error("vector is empty");  
-    if (pos>=vec.size()) throw std::overflow_error("position out of range");  
-    vec.erase(vec.begin() + pos);  
+    if (vec.empty()) throw std::out_of_range("vector is empty");  
+    if (pos>=vec.size()) throw std::out_of_range("position out of range");  
+    vec.erase(vec.begin() + pos); //TODO - check overflow  
 }  
   
 int main() {  
