@@ -196,3 +196,105 @@ Les instructions sont-elles correctes ?
 10. `Coord coord2 = ptr->centre;`
 	- Oui
 	
+#### 04-date-person
+Soit le programme principal mis à disposition.
+
+Ecrire les librairies _Date_ et _Personne_ de sorte à ce que le programme produise le résultat ci-après.
+
+```
+une date     : 30.10.2023
+
+Nom          : Anna
+Adresse      : Yverdon
+Anniversaire : 30.10.2023
+```
+
+```c
+#include <iostream>
+#include <cstdlib>
+
+#include "date.h"
+#include "personne.h"
+
+using namespace std;
+int main() {
+
+   Date uneDate = {30, 10, 2023};
+   cout << "une date     : "; afficher_date(uneDate);
+   cout << endl << endl;
+
+   Personne anna = {"Anna", "Yverdon", uneDate};
+   afficher_personne(anna);
+
+   cout << endl;
+
+   return EXIT_SUCCESS;
+}
+```
+**Code**
+_date.h_
+```c++
+#ifndef TEST_DATE_H  
+#define TEST_DATE_H  
+#include <iosfwd>  
+  
+struct Date {  
+    int date;  
+    int month;  
+    int year;  
+};  
+  
+std::ostream & operator<<(std::ostream & out, const Date & date);  
+  
+void afficher_date(const Date &date);  
+  
+#endif //TEST_DATE_H
+```
+_date.cpp_
+```c++
+#include "date.h"  
+  
+#include <iostream>  
+#include <ostream>  
+  
+void afficher_date(const Date &date) {  
+    std::cout << date;  
+}  
+  
+std::ostream & operator<<(std::ostream & out, const Date & date) {  
+    out << date.date << "." << date.month << "." << date.year;  
+    return out;  
+}
+```
+_personne.h_
+```c++
+#ifndef TEST_PERSONNE_H  
+#define TEST_PERSONNE_H  
+  
+#include "date.h"  
+#include <string>  
+  
+struct Personne {  
+    std::string name;  
+    std::string lieu;  
+    Date birthday;  
+};  
+  
+void afficher_personne(const Personne & personne);  
+  
+#endif //TEST_PERSONNE_H
+```
+_personne.cpp_
+```c++
+#include "personne.h"  
+  
+#include <iostream>  
+  
+void afficher_personne(const Personne & personne) {  
+    std::cout << "Nom          : " << personne.name << std::endl;  
+    std::cout << "Adresse      : " << personne.lieu << std::endl;  
+    std::cout << "Anniversaire : " << personne.birthday << std::endl;  
+}
+```
+
+
