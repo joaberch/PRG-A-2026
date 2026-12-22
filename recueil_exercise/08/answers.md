@@ -154,3 +154,45 @@ Que valent les déclarations proposées ?
 9. `Coord coord;`
 	- indéterminée
 	
+#### 03-struct-membre
+**TODO - bon pour la révision**
+Soient les déclarations ci-dessous.
+
+```c
+struct Coord {
+   int x, y, z;
+};
+
+struct Cercle {
+   int   rayon;
+   Coord centre;
+};
+
+const Coord origine = {0, 0, 0};
+Cercle cercle = {1, {2, 3, 4}};
+Cercle* ptr = &cercle;
+```
+
+Les instructions sont-elles correctes ?
+
+1. `cout << cercle.rayon;`
+	- Oui
+2. `cout << cercle->rayon;`
+	- Non
+3. `cout << *(&cercle).rayon;`
+	- Non
+4. `cercle.centre = origine;`
+	- Oui
+5. `ptr.rayon = 2;`
+	- Non
+6. `*ptr.rayon = 2;`
+	- Non (priorité, `(*ptr).rayon` ou `ptr->rayon`)
+7. `cercle.centre.x = 2;`
+	- Oui
+8. `ptr.centre.x = 2;`
+	- Non
+9. `Coord coord1 = cercle.centre;`
+	- Oui
+10. `Coord coord2 = ptr->centre;`
+	- Oui
+	
