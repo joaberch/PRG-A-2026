@@ -1,6 +1,7 @@
 #include <iomanip>
 #include <iostream>
 #include <string>
+#include <limits>
 
 struct Student {
     std::string name;
@@ -61,6 +62,7 @@ T getValue(const char* text, Validator isValid) {
     T value;
     do {
         std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         std::cout << text;
         std::cin >> value;
     } while (!isValid(value));
@@ -70,7 +72,7 @@ T getValue(const char* text, Validator isValid) {
 Student getStudent() {
     Student student;
     student.name = getStudent("Entrez le nom de l'etudiant.e : ");
-    student.age = getValue<int>("Entrez l'age de l'etudiant.e :", [](const int a) {return a>=0;});
+    student.age = getValue<int>("Entrez l'age de l'etudiant.e :", [](const int a) {return a>=1&&a<=100;});
     student.math_note = getValue<double>("Entrez la note en mathematiques (1-6) :", [](const double note) {return note>=1&&note<=6;});
     student.prog_note = getValue<double>("Entrez la note en PRG1 (1-6) :", [](const double note) {return note>=1&&note<=6;});
     return student;

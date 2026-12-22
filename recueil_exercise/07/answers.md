@@ -267,3 +267,129 @@ int main() {
 }
 ```
 
+#### 05-control-input
+Modifier le programme de l'exercice précédent (04, « Gestionnaire d'étudiants ») afin d'y ajouter un contrôle de l'état du flux `cin` et des valeurs saisies par l'utilisateur.
+
+- L'âge de l'étudiant.e est un entier compris entre 1 et 100.
+- Une note est une valeur réelle comprise entre 1 et 6.
+- Une saisie qui contient autre chose que la valeur attendue (par exemple `4.9` pour l'âge ou `5abc` pour une note) est invalide.
+- Si la saisie se termine (Ctrl+D), le programme affiche un message d'erreur et s'arrête.
+
+Un exemple de l'exécution du programme avec les nouvelles fonctionnalités :
+
+```
+Entrez le nom de l'étudiant.e : Fouad Hanna
+Entrez l'âge de l'étudiant.e : -5
+Saisie invalide. Veuillez entrer un entier entre 1 et 100
+f
+Saisie invalide. Veuillez entrer un entier entre 1 et 100
+21
+Entrez la note en mathématiques (max. 6) : -2
+Saisie invalide. Veuillez entrer une valeur entre 1 et 6
+s
+Saisie invalide. Veuillez entrer une valeur entre 1 et 6
+4.9
+Entrez la note en PRG1 (max. 6) : 33
+Saisie invalide. Veuillez entrer une valeur entre 1 et 6
+ee
+Saisie invalide. Veuillez entrer une valeur entre 1 et 6
+5.6
+Nom               Age  Note Math     Note PRG1    Admis
+-------------------------------------------------------
+Fouad Hanna        21        4.9           5.6      Oui
+-------------------------------------------------------
+Moyenne : 5.25
+Résultat : Admis
+```
+
+Note : privilégier l'utilisation des fonctions pour organiser le code.
+
+**Code**
+```c++
+#include <iomanip>  
+#include <iostream>  
+#include <string>  
+#include <limits>  
+  
+struct Student {  
+    std::string name;  
+    int age;  
+    double math_note;  
+    double prog_note;  
+  
+    [[nodiscard]] double average() const {  
+        return (math_note+prog_note)/2.;  
+    }  
+    [[nodiscard]] bool isAdmitted() const {  
+        constexpr double admission = 3.8;  
+        return average()>=admission;  
+    }  
+};  
+  
+void line(const std::size_t length) {  
+    std::cout << std::setfill('-') << std::setw(length) << std::right << "\n" << std::setfill(' ');  
+}  
+  
+void display(const Student& student) {  
+    constexpr int nameWidth = 20;  
+    constexpr int ageWidth = 7;  
+    constexpr int noteWidth = 12;  
+    constexpr int resultWidth = 10;  
+    constexpr int totalWidth = nameWidth+ageWidth+noteWidth*2+resultWidth;  
+  
+    std::cout << std::left  
+    << std::setw(nameWidth) << "Nom"  
+    << std::setw(ageWidth) << "Age"  
+    << std::setw(noteWidth) << "Note Math"  
+    << std::setw(noteWidth) << "Note PRG1"  
+    << std::setw(resultWidth) << "Admis" << "\n";  
+      
+    line(totalWidth);  
+  
+    std::cout << std::left << std::setw(nameWidth) << student.name  
+    << std::setw(ageWidth) << student.age  
+    << std::setw(noteWidth) << student.math_note  
+    << std::setw(noteWidth) << student.prog_note  
+    << std::setw(resultWidth) << (student.isAdmitted() ? "Oui" : "Non") << std::endl;  
+  
+    line(totalWidth);  
+  
+    std::cout << "Moyenne : " << std::fixed << std::setprecision(2) << student.average() << std::endl;  
+    std::cout << "Resultat : " << (student.isAdmitted() ? "Admis" : "Non admis");  
+}  
+  
+std::string getStudent(const char* text) {  
+    std::cout << text;  
+    std::string student;  
+    getline(std::cin, student);  
+    return student;  
+}  
+  
+template<typename T, typename Validator>  
+T getValue(const char* text, Validator isValid) {  
+    T value;  
+    do {  
+        std::cin.clear();  
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');  
+        std::cout << text;  
+        std::cin >> value;  
+    } while (!isValid(value));  
+    return value;  
+}  
+  
+Student getStudent() {  
+    Student student;  
+    student.name = getStudent("Entrez le nom de l'etudiant.e : ");  
+    student.age = getValue<int>("Entrez l'age de l'etudiant.e :", [](const int a) {return a>=1&&a<=100;});  
+    student.math_note = getValue<double>("Entrez la note en mathematiques (1-6) :", [](const double note) {return note>=1&&note<=6;});  
+    student.prog_note = getValue<double>("Entrez la note en PRG1 (1-6) :", [](const double note) {return note>=1&&note<=6;});  
+    return student;  
+}  
+  
+int main() {  
+    const Student student = getStudent();  
+    display(student);  
+}
+```
+
+
