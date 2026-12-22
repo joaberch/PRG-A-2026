@@ -393,3 +393,44 @@ int main() {
 ```
 
 
+#### 06-buffer-reading
+**TODO bon exo pour la révision**
+Déterminer avec précision ce que contient le buffer d'entrée après chacune des instructions du programme ci-dessous.
+
+L’utilisateur saisit dans l’ordre les informations suivantes lorsque le programme est en attente.  
+**NB :** `_` = espace et `↩︎` = enter
+
+- `45_23_21.2↩︎`
+- `4_1_94_3.94_123↩︎`
+- `7_3.45n↩︎`
+- `43a1↩︎`
+
+| Instruction                                            | Buffer             | Commentaire                                                                |
+| ------------------------------------------------------ | ------------------ | -------------------------------------------------------------------------- |
+| `cout << "entrer des valeurs : ";`                     | $\oslash$          | `45_23_21.2↩︎` est entré                                                   |
+| `cin.ignore(numeric_limits<streamsize>::max(), '\n');` | $\oslash$          | `45_23_21.2↩︎` est perdu                                                   |
+| `cout << endl;`                                        | $\oslash$          |                                                                            |
+| `cin >> a;`                                            | `_1_94_3.94_123↩︎` | `4_1_94_3.94_123↩︎` est entré, uniquement `4` est assigné à `a`            |
+| `cin >> b;`                                            | `_94_3.94_123↩︎`   | On continue d'utiliser la même entré, uniquement `1` est assigné à `b`     |
+| `cin.ignore(numeric_limits<streamsize>::max(), '\n');` | $\oslash$          | On perd les valeurs qui restaient dans le buffer                           |
+| `cin >> x;`                                            | `_3.45n↩︎`         | `7_3.45n↩︎` est entré, uniquement `7` est assigné à `x`                    |
+| `cin >> y;`                                            | `n`                | On continue d'utiliser la même entrée, uniquement `3.45` est assigné à `y` |
+| `cout << "voulez-vous sauver [o/n] : ";`               | `n`                |                                                                            |
+| `cin >> c;`                                            | $\oslash$          | `c=n`                                                                      |
+| `cout << "sauver : " << c << endl;`                    | $\oslash$          |                                                                            |
+| `cin >> a;`                                            | `a1`               | `43a1↩︎` est entré, uniquement `43` est assigné à `a`                      |
+| `cin >> b;`                                            | `1`                | On continue avec le buffer, uniquement `'a'` est assigné à `b`             |
+| `cin >> x;`                                            | $\oslash$          | On continue avec le buffer, `1` est assigné à `x`                          |
+
+**Documentation :** [cin.ignore](https://cplusplus.com/reference/istream/istream/ignore)
+**conclusion**
+1. le buffer ne peut pas être traité s'il est vide (lu, traité, ...)
+2. lorsque le buffer est vide, une lecture met l'exécution du programme en pause jusqu'à la saisie de valeur(s) suivie de ENTER `↩︎`
+3. les espaces (et retours à la ligne) précédant une valeur sont ignorés (consommés)
+4. la lecture s'arrête dès la rencontre d'un caractère incompatible avec le type considéré (12 345 => 12, 345 et 1a2 => 1, 'a', 2)
+5. les valeurs non consommées restent dans le flux (dans cet exemple : lecture de 'n' dans c)
+6. une valeur incompatible avec l'opérateur de flux (ex 'a' => int) fait planter le flux (la variable reçoit 0 depuis C++11), ce qui ne déclenche pas d'erreur
+7. lorsque le flux est planté, les lectures sont ignorées (le flux n'est pas utilisable, ni même pour vider le flux : il faut d'abord appeler `cin.clear()`). Ici, le `cin.ignore` final ne fait rien et le programme se termine sans attendre ENTER
+8. une bonne pratique est de **vider le flux après utilisation** y compris le `↩︎` restant  
+    avec typiquement `cin.ignore(numeric_limits<streamsize>::max(), '\n');`
+
