@@ -434,3 +434,46 @@ L’utilisateur saisit dans l’ordre les informations suivantes lorsque le prog
 8. une bonne pratique est de **vider le flux après utilisation** y compris le `↩︎` restant  
     avec typiquement `cin.ignore(numeric_limits<streamsize>::max(), '\n');`
 
+
+#### 07-reading
+Écrire un programme simple permettant de lire une saisie utilisateur. Selon le premier caractère saisi :
+
+- un chiffre (`'0'` à `'9'`) => lire la valeur dans un `double`
+- tout autre caractère => lire une `std::string`, y compris les espaces pouvant séparer plusieurs mots
+
+Pour simplifier, on ne traite pas les nombres qui commencent par un signe (`-2.5`) ou par un espace : ils sont lus comme du texte.
+
+Indication : `std::cin.peek()` permet de regarder le prochain caractère du buffer sans le retirer.
+
+##### Exemples d'utilisation
+
+```
+Saisissez une valeur numérique ou un mot : 3.14
+Votre valeur : 3.14
+```
+
+```
+Saisissez une valeur numérique ou un mot : un bateau
+Votre mot : un bateau
+```
+**Code**
+```c++
+#include <iostream>  
+#include <string>  
+  
+int main() {  
+    std::cout << "Saisissez une valeur numerique ou un mot : ";  
+  
+    if (std::cin.peek()>='0'&& std::cin.peek()<='9') {  
+        double value;  
+        std::cin >> value;  
+        std::cout << "Votre valeur : " << value << '\n';  
+    } else {  
+        std::string word;  
+        std::getline(std::cin, word);  
+        std::cout << "Votre mot : " << word << '\n';  
+    }  
+}
+```
+
+
