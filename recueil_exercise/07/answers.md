@@ -152,3 +152,118 @@ int main() {
 - `showpos` ajoute un `+` devant les nombres positifs uniquement : il ne change rien pour -42 (lignes 4 et 5 identiques
 
 
+#### 04-format-student
+Écrire un programme en C++ qui permet à l'utilisateur de saisir les données d'un.e étudiant.e, de calculer sa moyenne et d'afficher un résumé de l'étudiant.e avec un formatage propre.
+
+Le programme doit :
+- Demander à l'utilisateur de saisir
+    - le nom,
+    - l'âge,
+    - la note en mathématiques (sur 6), et
+    - la note en PRG1 (sur 6) de l'étudiant.e.
+- Calculer la moyenne de l'étudiant.e.
+- Déterminer si l'étudiant.e est admis.e (si la moyenne est supérieure ou égale à 3.8).
+- Afficher un tableau avec le nom, l'âge, les notes et le statut d'admission de l'étudiant.e, puis la moyenne et le résultat.
+
+Un exemple de l'exécution du programme :
+
+```
+Entrez le nom de l'étudiant.e : Fouad Hanna
+Entrez l'âge de l'étudiant.e : 19
+Entrez la note en mathématiques (max. 6) : 5.2
+Entrez la note en PRG1 (max. 6) : 5.3
+Nom               Age  Note Math     Note PRG1    Admis
+-------------------------------------------------------
+Fouad Hanna        19        5.2           5.3      Oui
+-------------------------------------------------------
+Moyenne : 5.25
+Résultat : Admis
+```
+
+Note : utiliser les fonctions de formatage et privilégier l'utilisation des fonctions pour organiser le code.
+**Code**
+```c++
+#include <iomanip>  
+#include <iostream>  
+#include <string>  
+  
+struct Student {  
+    std::string name;  
+    int age;  
+    double math_note;  
+    double prog_note;  
+  
+    [[nodiscard]] double average() const {  
+        return (math_note+prog_note)/2.;  
+    }  
+    [[nodiscard]] bool isAdmitted() const {  
+        constexpr double admission = 3.8;  
+        return average()>=admission;  
+    }  
+};  
+  
+void line(const std::size_t length) {  
+    std::cout << std::setfill('-') << std::setw(length) << std::right << "\n" << std::setfill(' ');  
+}  
+  
+void display(const Student& student) {  
+    constexpr int nameWidth = 20;  
+    constexpr int ageWidth = 7;  
+    constexpr int noteWidth = 12;  
+    constexpr int resultWidth = 10;  
+    constexpr int totalWidth = nameWidth+ageWidth+noteWidth*2+resultWidth;  
+  
+    std::cout << std::left  
+    << std::setw(nameWidth) << "Nom"  
+    << std::setw(ageWidth) << "Age"  
+    << std::setw(noteWidth) << "Note Math"  
+    << std::setw(noteWidth) << "Note PRG1"  
+    << std::setw(resultWidth) << "Admis" << "\n";  
+      
+    line(totalWidth);  
+  
+    std::cout << std::left << std::setw(nameWidth) << student.name  
+    << std::setw(ageWidth) << student.age  
+    << std::setw(noteWidth) << student.math_note  
+    << std::setw(noteWidth) << student.prog_note  
+    << std::setw(resultWidth) << (student.isAdmitted() ? "Oui" : "Non") << std::endl;  
+  
+    line(totalWidth);  
+  
+    std::cout << "Moyenne : " << std::fixed << std::setprecision(2) << student.average() << std::endl;  
+    std::cout << "Resultat : " << (student.isAdmitted() ? "Admis" : "Non admis");  
+}  
+  
+std::string getStudent(const char* text) {  
+    std::cout << text;  
+    std::string student;  
+    getline(std::cin, student);  
+    return student;  
+}  
+  
+template<typename T, typename Validator>  
+T getValue(const char* text, Validator isValid) {  
+    T value;  
+    do {  
+        std::cin.clear();  
+        std::cout << text;  
+        std::cin >> value;  
+    } while (!isValid(value));  
+    return value;  
+}  
+  
+Student getStudent() {  
+    Student student;  
+    student.name = getStudent("Entrez le nom de l'etudiant.e : ");  
+    student.age = getValue<int>("Entrez l'age de l'etudiant.e :", [](const int a) {return a>=0;});  
+    student.math_note = getValue<double>("Entrez la note en mathematiques (1-6) :", [](const double note) {return note>=1&&note<=6;});  
+    student.prog_note = getValue<double>("Entrez la note en PRG1 (1-6) :", [](const double note) {return note>=1&&note<=6;});  
+    return student;  
+}  
+  
+int main() {  
+    const Student student = getStudent();  
+    display(student);  
+}
+```
+
