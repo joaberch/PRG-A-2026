@@ -117,3 +117,40 @@ struct Struct {
 OK
 ```
 
+#### 02-struct-init
+Soient les `struct` ci-dessous.
+
+```c
+struct Coord {
+   int x, y, z;
+};
+
+struct Cercle {
+   int   rayon;
+   Coord centre;
+};
+```
+
+Que valent les déclarations proposées ?
+
+1. `Cercle cercle = {1, {2, 3, 4}};`
+	- `r=1`, `Coord={2,3,4}`
+2. `Cercle cercle = {1};`
+	- `r=1`, `Coord={0, 0, 0}`
+3. `Cercle cercle = {};`
+	- `r=0`, `Coord={0,0,0}`
+4. `Cercle cercle = {1, {2, 3}};`
+	- `r=1`, `Coord={2, 3, 0}`
+5. `Cercle cercle = {1, 2, 3, 4};`
+	- `r=1`, `Coord={2,3,4}`
+	- TODO
+6. `Coord coord = {x=1, y=2, z=3};`
+	- `err`, manque le `.` dans `.x=1`
+7. `Coord coord = {.x=1, .y=2, .z=3};`
+	- `r=n/a`, `Coord={1,2,3}`
+	- TODO pas `0` mais `n/a`?
+8. `Coord coord = {.x=1, .z=3};`
+	- `r=n/a`, `Coord={1,0,3}`
+9. `Coord coord;`
+	- indéterminée
+	
