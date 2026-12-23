@@ -320,3 +320,94 @@ bool isLeapYear(const Date &date) {
 ```
 
 
+#### 06-day-between-dates
+Soit la structure suivante permettant de représenter une date
+
+```c
+struct Date {
+   int jour;
+   int mois;
+   int annee;
+};
+```
+
+Écrire les fonctions `jours_entre` et `to_string` de sorte que le programme suivant
+
+```c
+int main() {
+   Date d1{31, 1, 1973};
+   Date d2{7, 11, 2023};
+   cout << jours_entre(d1, d2) << " jours entre "
+        << to_string(d1) << " et "
+        << to_string(d2) << endl;
+}
+```
+
+compile et affiche
+
+```
+18542 jours entre 31/1/1973 et 7/11/2023
+```
+
+Conseils : une approche possible consiste à écrire une fonction de conversion `date_to_ll` qui fait correspondre à chaque date un entier (`long long`) de sorte que le 1er janvier de l'an 1 corresponde à l'entier 1, et 2 dates consécutives correspondent à 2 entiers consécutifs. Cette fonction a besoin de connaître le nombre de jours d'un mois et le nombre de jours d'une année.
+
+Note : on ignore pour cet exercice les subtilités du passage du calendrier julien au calendrier grégorien et encore moins des calendriers pré-juliens. Pour simplifier le problème, ne considérez que les dates de l'ère commune, i.e. avec `.annee > 0`.
+**code**
+```c++
+#include <iostream>  
+#include <string>  
+  
+struct Date {  
+    int jour;  
+    int mois;  
+    int annee;  
+};  
+  
+bool isLeapYear(const Date& d) {  
+    return d.annee % 400 == 0 || (d.annee % 4 == 0 && d.annee % 100 != 0);  
+}  
+  
+int yearDuration(const Date & d) {  
+    return isLeapYear(d) ? 366 : 365;  
+}  
+  
+int monthDuration(const Date & d) {  
+    switch (d.mois) {  
+        case 2:  
+            return isLeapYear(d) ? 29 : 28;  
+        case 4: case 6: case 9: case 11:  
+            return 30;  
+        default:  
+            return 31;  
+    }  
+}  
+  
+long long dateToLL(const Date & d) {  
+    long long r = 0;  
+    for (int i = 1; i < d.annee; i++) {  
+        r += yearDuration({1, 1, i});  
+    }  
+    for (int i = 1; i < d.mois; i++) {  
+        r += monthDuration({1,i, d.annee});  
+    }  
+    r += d.jour;  
+    return r;  
+}  
+  
+long long jours_entre(const Date & d1, const Date & d2) {  
+    return dateToLL(d2) - dateToLL(d1);  
+}  
+  
+std::string to_string(const Date & d) {  
+    return std::to_string(d.jour) + '/' + std::to_string(d.mois) + '/' + std::to_string(d.annee);  
+}  
+  
+int main() {  
+    Date d1{31, 1, 1973};  
+    Date d2{7, 11, 2023};  
+    std::cout << jours_entre(d1, d2) << " jours entre "  
+         << to_string(d1) << " et "  
+         << to_string(d2) << std::endl;  
+}
+```
+
