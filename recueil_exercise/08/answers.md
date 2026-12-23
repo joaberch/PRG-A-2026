@@ -739,3 +739,42 @@ int main() {
 }
 ```
 
+#### 13-day-week
+Soient les deux déclarations
+
+```c
+enum class            Day { ERROR,   LUNDI,   MARDI,   MERCREDI,   JEUDI,   VENDREDI,   SAMEDI,   DIMANCHE};
+const array<string, 8> DAY {"ERROR", "LUNDI", "MARDI", "MERCREDI", "JEUDI", "VENDREDI", "SAMEDI", "DIMANCHE"};
+```
+
+Écrire les deux fonctions
+- **string_to_day** : reçoit un jour en _string_ et retourne l'équivalent en _enum_
+- **day_to_string** : reçoit un jour en _enum_ et retourne l'équivalent en _string_
+Le cas échéant, retourne _enum ERROR_ ou _string "ERROR"_ selon la fonction.
+**NB** ne pas utiliser de _switch_ ni le _find_ de la librairie _algorithm_.
+**Code**
+```c++
+#include <iostream>  
+#include <array>  
+#include <string>  
+  
+enum class                      Day { ERROR,   LUNDI,   MARDI,   MERCREDI,   JEUDI,   VENDREDI,   SAMEDI,   DIMANCHE};  
+const std::array<std::string, 8> DAY {"ERROR", "LUNDI", "MARDI", "MERCREDI", "JEUDI", "VENDREDI", "SAMEDI", "DIMANCHE"};  
+  
+Day stringToDay(std::string day) {  
+    for (std::size_t i = 0; i < DAY.size(); ++i) {  
+        if (day == DAY[i]) {  
+            return static_cast<Day>(i);  
+        }  
+    }  
+    return Day::ERROR;  
+}  
+  
+std::string DayToString(Day day) {  
+    if (day >= Day::LUNDI && day <= Day::DIMANCHE) {  
+        return DAY[static_cast<std::size_t>(day)];  
+    }  
+    return DAY[static_cast<std::size_t>(Day::ERROR)];  
+}
+```
+

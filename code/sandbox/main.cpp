@@ -1,19 +1,22 @@
 #include <iostream>
+#include <array>
+#include <string>
 
-enum class Chiffre {ZERO, UN, DEUX, TROIS, QUATRE, CINQ, SIX, SEPT, HUIT, NEUF};
+enum class                      Day { ERROR,   LUNDI,   MARDI,   MERCREDI,   JEUDI,   VENDREDI,   SAMEDI,   DIMANCHE};
+const std::array<std::string, 8> DAY {"ERROR", "LUNDI", "MARDI", "MERCREDI", "JEUDI", "VENDREDI", "SAMEDI", "DIMANCHE"};
 
-Chiffre next(const Chiffre & c) {
-    return static_cast<Chiffre>((static_cast<int>(c)+1)%10);
+Day stringToDay(std::string day) {
+    for (std::size_t i = 0; i < DAY.size(); ++i) {
+        if (day == DAY[i]) {
+            return static_cast<Day>(i);
+        }
+    }
+    return Day::ERROR;
 }
 
-void afficher(const Chiffre & c) {
-    std::cout << static_cast<int>(c);
-}
-
-int main() {
-    Chiffre a = Chiffre::NEUF;
-    Chiffre b = next(a);
-    afficher(a);
-    std::cout << (a < b ? " < " : " >= ");
-    afficher(b);
+std::string DayToString(Day day) {
+    if (day >= Day::LUNDI && day <= Day::DIMANCHE) {
+        return DAY[static_cast<std::size_t>(day)];
+    }
+    return DAY[static_cast<std::size_t>(Day::ERROR)];
 }
