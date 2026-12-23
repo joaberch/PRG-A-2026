@@ -1,21 +1,19 @@
-#include <string>
 #include <iostream>
 
-int main() {
-    enum class Jour {LUNDI, MARDI, MERCREDI, JEUDI,
-                 VENDREDI, SAMEDI, DIMANCHE};
+enum class Chiffre {ZERO, UN, DEUX, TROIS, QUATRE, CINQ, SIX, SEPT, HUIT, NEUF};
 
-    Jour jour = Jour::LUNDI ;
-    std::string chaine = "jour de la semaine : ";
-    switch(jour) {
-        case Jour::LUNDI : chaine += "lundi";
-        case Jour::MARDI : chaine += "mardi";
-        case Jour::MERCREDI : chaine += "mercredi";
-        case Jour::JEUDI : chaine += "jeudi";
-        case Jour::VENDREDI : chaine += "vendredi";
-        case Jour::SAMEDI : chaine += "samedi";
-        case Jour::DIMANCHE : chaine += "dimanche";
-        default : chaine = "jour inconnu";
-    }
-    std::cout << chaine << std::endl;
+Chiffre next(const Chiffre & c) {
+    return static_cast<Chiffre>((static_cast<int>(c)+1)%10);
+}
+
+void afficher(const Chiffre & c) {
+    std::cout << static_cast<int>(c);
+}
+
+int main() {
+    Chiffre a = Chiffre::NEUF;
+    Chiffre b = next(a);
+    afficher(a);
+    std::cout << (a < b ? " < " : " >= ");
+    afficher(b);
 }

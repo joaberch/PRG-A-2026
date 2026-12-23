@@ -671,3 +671,32 @@ int main() {
 }
 ```
 
+#### 11-move-point
+Soient les directions et les déclarations
+
+```c
+enum class Direction {HAUT, BAS, GAUCHE, DROITE};
+
+struct Coord {
+   int x = 0;
+   int y = 0;
+};
+
+using Point = Coord;
+```
+
+Ecrire une fonction _deplacer_ permettant de déplacer un point d'une unité dans une direction donnée.
+
+Le point et la direction sont reçus en paramètre.
+**Code**
+```c++
+void deplacer(Point & point, const Direction dir) {  
+    switch (dir) {  
+        case Direction::HAUT: ++point.y; break;  
+        case Direction::BAS: --point.y; break;  
+        case Direction::GAUCHE: --point.x; break;  
+        case Direction::DROITE: ++point.x; break;  
+    }  
+}
+```
+
