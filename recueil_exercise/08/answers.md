@@ -298,3 +298,25 @@ void afficher_personne(const Personne & personne) {
 ```
 
 
+#### 05-leap-year
+Écrire une fonction _est_bissextile_ qui prend en paramètre une _Date_ et retourne _true_ si l'année de la date reçue en paramètre est bissextile, _false_ dans le cas contraire.
+
+Une année est bissextile si :  
+- l'année est divisible par 400; ou  
+- l'année est divisible par 4 mais pas par 100
+
+```c
+struct Date {
+   int jour;
+   int mois;
+   int annee;
+};
+```
+**Code**
+```c++
+bool isLeapYear(const Date &date) {  
+    return date.year % 400 == 0 || (date.year % 4 == 0 && date.year % 100 != 0);  
+}
+```
+
+
