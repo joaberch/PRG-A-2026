@@ -623,3 +623,51 @@ int dayInMonth(const Date & date) {
 ```
 
 
+#### 10-day-week
+Le code ci-dessous, doit afficher le jour de la semaine.
+
+Compléter ce code pour le rendre fonctionnel.
+
+```c
+enum class Jour {LUNDI, MARDI, MERCREDI, JEUDI,
+                 VENDREDI, SAMEDI, DIMANCHE};
+
+Jour jour = ________________ ;      // LUNDI par exemple
+string chaine = "jour de la semaine : ";
+switch(jour) {
+   case _______________ : chaine += "lundi";
+   case _______________ : chaine += "mardi";
+   case _______________ : chaine += "mercredi";
+   case _______________ : chaine += "jeudi";
+   case _______________ : chaine += "vendredi";
+   case _______________ : chaine += "samedi";
+   case _______________ : chaine += "dimanche";
+   default : chaine = "jour inconnu";
+}
+cout << chaine << endl;
+```
+**Code**
+```c++
+#include <string>  
+#include <iostream>  
+  
+int main() {  
+    enum class Jour {LUNDI, MARDI, MERCREDI, JEUDI,  
+                 VENDREDI, SAMEDI, DIMANCHE};  
+  
+    Jour jour = Jour::LUNDI ;  
+    std::string chaine = "jour de la semaine : ";  
+    switch(jour) {  
+        case Jour::LUNDI : chaine += "lundi";  
+        case Jour::MARDI : chaine += "mardi";  
+        case Jour::MERCREDI : chaine += "mercredi";  
+        case Jour::JEUDI : chaine += "jeudi";  
+        case Jour::VENDREDI : chaine += "vendredi";  
+        case Jour::SAMEDI : chaine += "samedi";  
+        case Jour::DIMANCHE : chaine += "dimanche";  
+        default : chaine = "jour inconnu";  
+    }  
+    std::cout << chaine << std::endl;  
+}
+```
+
