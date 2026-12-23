@@ -1,72 +1,30 @@
-#include <iostream>
-#include <string>
-#include <array>
 
-struct Stack {
-    std::size_t size = 0;
-    std::array<int, 10> data;
+struct Date {
+    int jour;
+    int mois;
+    int annee;
 };
 
-void display(const Stack & s) {
-    std::cout << "size : " << s.size << std::endl;
-    std::cout << "data : [";
-    for (std::size_t i = 0; i < s.size; ++i) {
-        if (i != 0) {
-            std::cout << ", ";
-        }
-        std::cout << s.data[i];
+int isLeapYear(const Date & date) {
+    return date.annee % 400 == 0 || (date.annee % 100 == 0 && date.annee % 4 == 0);
+}
+
+int dayInMonth(const Date & date) {
+    enum class MonthList {JANVIER=1, FEVRIER, MARS, AVRIL, MAI, JUIN, JUILLET, AOUT, SEPTEMBRE, OCTOBRE, NOVEMBRE, DECEMBRE};
+
+    switch (static_cast<MonthList>(date.jour)) {
+        case MonthList::FEVRIER: isLeapYear(date); break;
+        case MonthList::JANVIER:
+        case MonthList::MARS:
+        case MonthList::MAI:
+        case MonthList::JUILLET:
+        case MonthList::AOUT:
+        case MonthList::OCTOBRE:
+        case MonthList::DECEMBRE: return 31;
+        case MonthList::AVRIL:
+        case MonthList::JUIN:
+        case MonthList::SEPTEMBRE:
+        case MonthList::NOVEMBRE: return 30;
+        default: return 0;
     }
-    std::cout << "]" << std::endl;
-}
-
-bool full(const Stack & s) {
-    return s.size == 10;
-}
-
-bool empty(const Stack & s) {
-    return s.data.empty();
-}
-
-void push(Stack & s, int i) {
-    s.data[s.size] = i;
-    ++s.size;
-}
-
-int top(const Stack & s) {
-    return s.data[s.size - 1];
-}
-
-std::size_t size(const Stack & s) {
-    return s.size;
-}
-
-void pop (Stack & s) {
-    --s.size;
-}
-
-int main() {
-    Stack s;
-    int i = 1;
-
-    display(s);
-    std::cout << std::endl;
-
-    while (not full(s)) {
-        i *= 2;
-        push(s, i);
-    }
-
-    std::cout << "top  : " << top(s)  << std::endl;
-    std::cout << "size : " << size(s) << std::endl;
-    std::cout << std::endl;
-
-    display(s);
-    std::cout << std::endl;
-
-    while (not empty(s)) {
-        pop(s);
-    }
-
-    display(s);
-    std::cout << std::endl;
 }
