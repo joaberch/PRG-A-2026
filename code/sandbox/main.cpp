@@ -1,63 +1,83 @@
 #include <iostream>
+#include <string>
+#include <vector>
 
 using namespace std;
 
-class Point {
-   double x;
-   double y;
-   double xMax;
-   double yMax;
-
+class Pays {
 public:
-   Point(const double x, const double y) : x(x), y(y), xMax(100.0), yMax(100.0) {};
-   Point() : x(0.0), y(0.0), xMax(100.0), yMax(100.0) {};
-   Point(const double x, const double y, const double xMax, const double yMax) : x(x), y(y), xMax(xMax), yMax(yMax) {};
+   // Constructeur
+   Pays(const string& nom, double population, int superficie);
 
-   void afficher() {
-      cout << "(" << x << "," << y << "), contraintes: [0," << xMax << "]x[0," << yMax << "]" << endl;
-   }
-   void deplacer(const double x, const double y) {
-      if (x_valide(this->x+x) && y_valide(this->y+y)) {
-         this->x += x;
-         this->y += y;
-      }
-   }
-   void setX(const double x) {
-      if (x_valide(x)) {
-         this->x = x;
-      }
-   }
-   void setY(const double y) {
-      if (y_valide(y)) {
-         this->y = y;
-      }
-   }
-   bool x_valide(const double x) const {
-      return x >= 0 and x <= xMax;
-   }
-   bool y_valide(const double y) const {
-      return y >= 0 and y <= yMax;
-   }
+   // getters
+   string get_nom()        const { return nom; }
+   double get_population() const { return population; }
+   int    get_superficie() const { return superficie; }
+
+   // setters
+   void set_population(double population);
+   void set_superficie(int superficie);
+   void set_nom(string nom);
+
+   // Autres
+   double calcule_densite_population() const;
+
+private:
+   string nom;          // nom du pays
+   double population;   // en mio d'habitants
+   int superficie;      // en km2
 };
 
 int main() {
-   Point p1(1.2, 2.4);
-   cout << "p1"; p1.afficher();
-   p1.deplacer(1., 3.);
-   cout << "p1"; p1.afficher();
-   p1.setX(4.);
-   cout << "p1"; p1.afficher();
-   p1.setY(7.);
-   cout << "p1"; p1.afficher();
+   vector<Pays> v_pays{
+           Pays("Suisse", 8.121830, 41290),
+           Pays("France", 66.663766, 547030),
+           Pays("Italie", 61.855120, 301230),
+           Pays("Allemagne", 80.854408, 357021)
+   };
 
-   Point p2(3., 4.2, 10., 10.);
-   cout << "p2"; p2.afficher();
-   p2.deplacer(15, 2);
-   cout << "p2"; p2.afficher();
-   p2.deplacer(3, 2);
-   cout << "p2"; p2.afficher();
-   p2.setX(-3);
-   cout << "p2"; p2.afficher();
-   p2.setY(12);
-   cout << "p2"; p2.afficher();
+   size_t idx_max_superficie = 0;
+   size_t idx_max_population = 0;
+   size_t idx_max_densite = 0;
+
+   for (size_t i = 0; i < v_pays.size(); ++i){
+      if (v_pays[i].get_superficie() > v_pays[idx_max_superficie].get_superficie()) {
+         idx_max_superficie = i;
+      }
+      if (v_pays[i].get_population() > v_pays[idx_max_population].get_population()) {
+         idx_max_population = i;
+      }
+      if (v_pays[i].calcule_densite_population() > v_pays[idx_max_densite].calcule_densite_population()) {
+         idx_max_densite = i;
+      }
+   }
+   cout << "Pays ayant la plus grande superficie               : "
+        << v_pays[idx_max_superficie].get_nom()
+        << endl
+        << "Pays ayant le plus d'habitants                     : "
+        << v_pays[idx_max_population].get_nom()
+        << endl
+        << "Pays ayant la densite de population la plus grande : "
+        << v_pays[idx_max_densite].get_nom()
+        << endl;
+}
+
+Pays::Pays(const string& nom, double population, int superficie)
+        : nom(nom), population(population), superficie(superficie) {
+}
+
+void Pays::set_population(double population) {
+   this->population = population;
+}
+
+void Pays::set_superficie(int superficie) {
+   this->superficie = superficie;
+}
+
+void Pays::set_nom(string nom) {
+   this->nom = nom;
+}
+
+double Pays::calcule_densite_population() const {
+   return population * 1E6 / superficie;
 }
