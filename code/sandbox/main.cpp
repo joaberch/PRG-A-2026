@@ -1,36 +1,66 @@
+#include <cmath>
+#include <cstdlib>
+#include <iomanip>
 #include <iostream>
 
-enum class Dir {LEFT=-1, RIGHT=1};
+using namespace std;
 
-class Robot {
-   int position;
-   Dir direction;
+class Voiture {
+   unsigned capaciteReservoir;
+   double consommationMoyenne;
+   double nbLitresDansReservoir;
 public:
-   Robot() : position(0) {};
-   Robot(int pos) : position(pos) {};
+   Voiture(unsigned capaciteReservoir, double consommationMoyenne)
+   : capaciteReservoir(capaciteReservoir),
+   consommationMoyenne(consommationMoyenne),
+   nbLitresDansReservoir(capaciteReservoir) {};
 
-   int getPosition() {
-      return position;
-   }
-   void deplacer(int nb=1) {
-      if (nb > 0) position += nb*static_cast<int>(direction);
-   }
-   void faireDemiTour() {
-      direction = (direction == Dir::RIGHT) ? Dir::LEFT : Dir::RIGHT;
+   unsigned getCapaciteReservoir() const {return capaciteReservoir;};
+   double getConsommationMoyenne() const {return consommationMoyenne;};
+   double getNbLitresDansReservoir() const {return nbLitresDansReservoir;};
+
+   double effectuerTrajet(double nbKm, double prixEssence) {
+      const double cons = nbKm * consommationMoyenne / 100;
+      nbLitresDansReservoir -= cons;
+      while (nbLitresDansReservoir <= 0.0) {
+         nbLitresDansReservoir += capaciteReservoir;
+      }
+      return cons * prixEssence;
    }
 };
 
+void afficherPrixEssence(double prixEssence) {
+   cout << fixed << setprecision(2) << "Prix de l'essence : " << prixEssence << " Frs" << endl << defaultfloat;
+}
+
+void afficherVoiture(const Voiture & v) {
+   cout << "Capacite du reservoir [l]      : " << v.getCapaciteReservoir() << endl
+        << fixed << setprecision(1)
+        << "Consommation moyenne [l/100km] : " << v.getConsommationMoyenne() << endl
+        << "Nb litres restants             : " << v.getNbLitresDansReservoir()
+        << endl << endl << defaultfloat;
+}
+
+void afficherCoutTrajet(double montant) {
+   cout << fixed << setprecision(2)
+        << "Cout du trajet : " << montant << " Frs"
+        << endl << endl << defaultfloat;
+}
+
 int main() {
-   Robot r1, r2(10);
-   std::cout << "position courante de r2: " << r2.getPosition() << std::endl;
-   r1.deplacer();
-   std::cout << "position courante de r1: " << r1.getPosition() << std::endl;
-   r1.deplacer(-1);
-   std::cout << "position courante de r1: " << r1.getPosition() << std::endl;
-   r1.deplacer(2);
-   std::cout << "position courante de r1: " << r1.getPosition() << std::endl;
-   r1.faireDemiTour();
-   r1.deplacer(4);
-   std::cout << "position courante de r1: " << r1.getPosition() << std::endl;
+   double prixEssence = 1.7;   // en Frs par litre
+   afficherPrixEssence(prixEssence);
+
+   prixEssence = 1.95;
+   afficherPrixEssence(prixEssence);
+
+   Voiture v(52, 6.7);
+
+   afficherVoiture(v);
+   afficherCoutTrajet(v.effectuerTrajet(1000, prixEssence));
+   afficherVoiture(v);
+   afficherCoutTrajet(v.effectuerTrajet(200, prixEssence));
+   afficherVoiture(v);
+
    return EXIT_SUCCESS;
 }
