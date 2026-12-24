@@ -1271,3 +1271,86 @@ int main() {
 }
 ```
 
+#### 19-point3
+Modifiez la classe Point de l'exercice [02-01](https://github.com/HEIGVD-PRG1/PRG1_Recueil_Exercices/blob/main/08%20-%20Enum%20struct%20classes%20surcharge/18%20-%20Point.md) pour pouvoir donner une valeur initiale aux points
+
+Complétez le code suivant afin qu'il s'exécute correctement et affiche le résultat ci-après.
+
+```c
+#include <iostream>
+
+using namespace std;
+
+int main() {
+    Point centre;
+    centre.afficher();
+
+    Point p(1.2,2.4);
+    p.afficher();
+    
+    p.deplacer(0.8, 0.6);
+    p.afficher();
+
+    p.setX(5.5);
+    p.setY(10.3);
+    cout << p.getX() << " -- " << p.getY() << endl;
+}
+```
+
+```
+(0,0)
+(1.2,2.4)
+(2,3)
+5.5 -- 10.3
+```
+**Code**
+```c++
+#include <iostream>  
+  
+using namespace std;  
+  
+class Point {  
+   double x;  
+   double y;  
+  
+public:  
+   Point() : x(0), y(0) {};  
+   Point(const double x, const double y) : x(x), y(y) {};  
+  
+   void afficher() {  
+      cout << "(" << x << "," << y << ")" << endl;  
+   }  
+   void deplacer(const double x, const double y) {  
+      this->x += x;  
+      this->y += y;  
+   }  
+   void setX(const double x) {  
+      this->x = x;  
+   }  
+   void setY(const double y) {  
+      this->y = y;  
+   }  
+   double getX() {  
+      return x;  
+   }  
+   double getY() {  
+      return y;  
+   }  
+};  
+  
+int main() {  
+   Point centre;  
+   centre.afficher();  
+  
+   Point p(1.2,2.4);  
+   p.afficher();  
+  
+   p.deplacer(0.8, 0.6);  
+   p.afficher();  
+  
+   p.setX(5.5);  
+   p.setY(10.3);  
+   cout << p.getX() << " -- " << p.getY() << endl;  
+}
+```
+
