@@ -67,3 +67,82 @@ Pas possible, un `int*` (avec droit RW) ne peut pas pointer sur une constante
 `const int* ptr3 = &cste;`
 
 
+#### 03-array-struct
+**TODO bon exo pour la révision**
+Soient les déclarations
+
+```c
+struct Date {
+   int jour;
+   int mois;
+   int annee;
+};
+
+struct Personne {
+   string prenom;
+   string nom;
+   Date   date;
+};
+
+array<Personne, 4> carnet {Personne{"Jean",   "Veuxplus", Date{ 7,  4, 1975}},
+                           Personne{"Alain",  "Verse",    Date{21, 12, 2018}},
+                           Personne{"Justin", "Ptipeu",   Date{ 1,  8, 2023}},
+                           Personne{"Rémi",   "Fasol",    Date{17,  5, 1957}}};
+
+Personne* ptr_personne;
+Personne& ref_personne = carnet.at(0);
+
+ostream& operator<< (ostream& os, const Date& date) {
+   return os << date.jour << "." << date.mois << "." << date.annee;
+}
+```
+
+Écrire les instructions demandées  
+
+1. En utilisant `ref_personne`, afficher la date de Jean
+```c
+cout << ref_personne.date;
+```
+
+2. En utilisant `ptr_personne`, afficher la date de Jean
+```c
+// ces 3 affectations sont identiques
+ptr_personne = &carnet.at(0);
+ptr_personne = &carnet[0];
+ptr_personne = carnet.data();
+
+cout << ptr_personne->date;
+```
+
+3. En utilisant `ref_personne`, remplacer l'année de la date de Jean par 1976
+```c
+ref_personne.date.annee = 1976;
+```
+
+4. En utilisant `ptr_personne`, remplacer l'année de la date de Jean par 1976
+```c
+ptr_personne->date.annee = 1976;
+```
+
+5. En utilisant `ref_personne`, afficher les initiales d'Alain => "AV"
+```c
+// difficile, une référence ne peut pas être ré-affectée
+cout << (&ref_personne + 1)->prenom[0] << (&ref_personne + 1)->nom[0] << endl;
+```
+
+6. En utilisant `ptr_personne`, afficher les initiales d'Alain => "AV"
+```c
+// ces 4 affectations sont identiques
+// (++ptr_personne seulement si ptr_personne pointe sur Jean, cf. point 2)
+++ptr_personne;
+ptr_personne = &carnet.at(1);
+ptr_personne = &carnet[1];
+ptr_personne = carnet.data() + 1;
+
+cout << ptr_personne->prenom[0] << ptr_personne->nom[0] << endl;
+```
+
+7. Combien d'octets (bytes) occupe un string dans le tableau
+`sizeof(string)`
+
+
