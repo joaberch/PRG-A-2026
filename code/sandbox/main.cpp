@@ -1,17 +1,32 @@
 #include <iostream>
 
+using namespace std;
+
+class C {
+   int i;
+public:
+   C() : i(0) { cout << "CD " << flush; }
+   C(int i) : i(i) { cout << "C" << i << " " << flush; }
+   ~C() { cout << "D" << i << " " << flush; }
+};
+
+C* f() {
+   return new C();
+}
+
+C* f(const int i) {
+   return new C(i);
+}
+
+void g(const C* p) {
+   delete p;
+}
+
 int main() {
-   int var1 = 1;
-   int var2 = 2;
-   const int cste = 3;
-   int* ptr1;
-   int* ptr2 = &var2;
-   ptr1 = &var1;
-   *ptr1 = 2;
-   std::cout << (ptr1==ptr2) << std::endl;
-   std::cout << (*ptr1==*ptr2) << std::endl;
-   std::cout << &var1 << std::endl;
-   std::cout << ptr1 << std::endl;
-   std::cout << &ptr1 << std::endl;
-   const int* ptr3 = &cste;
+   C* p1 = f();
+   C* p2 = f(2);
+   g(p2);
+   p2 = f(3);
+   g(p1);
+   g(p2);
 }
