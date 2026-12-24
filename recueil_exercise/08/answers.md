@@ -2005,3 +2005,90 @@ CC(a->a) CC(a->a) D(a) D(a)
 - sortie du bloc `{..}`, donc destruction des objets du vecteur => `D(a) D(a)`
 
 
+#### 25-point-operator
+Reprenez la classe Point de l'exercice [03-01](https://github.com/HEIGVD-PRG1/PRG1_Recueil_Exercices/blob/main/08%20-%20Enum%20struct%20classes%20surcharge/19%20-%20Point%20avec%20constructeurs.md) et faites les modifications / ajouts / suppressions nécessaires afin que le code ci-dessous s'exécute correctement et affiche le résultat ci-après.
+
+```c
+#include <iostream>
+
+using namespace std;
+
+int main() {
+
+   Point p1(1.2, 2.4);
+   Point p2(3., 4.2);
+
+   cout << "p1" << p1 << ", p2" << p2 << endl;
+
+   cout << "p1 + p2 = " << p1 + p2 << endl;
+   cout << "p2 + p1 = " << p2 + p1 << endl;
+
+   cout << "p1 * 2. = " << p1 * 2. << endl;
+   cout << "3. * p1 = " << 3. * p1 << endl;
+
+   cout << (p1 == p2 ? "p1 == p2" : "p1 != p2") << endl;
+   Point p3(p1);
+   cout << (p1 == p3 ? "p1 == p3" : "p1 != p3") << endl;
+}
+```
+
+```
+p1(1.2,2.4), p2(3,4.2)
+p1 + p2 = (4.2,6.6)
+p2 + p1 = (4.2,6.6)
+p1 * 2. = (2.4,4.8)
+3. * p1 = (3.6,7.2)
+p1 != p2
+p1 == p3
+```
+**Code**
+```c++
+#include <iostream>  
+  
+using namespace std;  
+  
+class Point {  
+   double x;  
+   double y;  
+public:  
+   Point(const double dx, const double dy) : x(dx), y(dy) {};  
+   double getX() const { return x; };  
+   double getY() const { return y; };  
+};  
+  
+ostream& operator<<(ostream& os, const Point& p) {  
+   return os << "(" << p.getX() << ", " << p.getY() << ")";  
+}  
+  
+Point operator+(const Point& p1, const Point& p2) {  
+   return Point{p1.getX() + p2.getX(), p1.getY() + p2.getY()};  
+}  
+  
+Point operator*(const Point& p1, const double val) {  
+   return Point{p1.getX()*val, p1.getY()*val};  
+}  
+Point operator*(const double val, const Point& p1) {  
+   return p1*val; //commutative  
+}  
+bool operator==(const Point& p1, const Point& p2) {  
+   return p1.getX()==p2.getX() && p1.getY()==p2.getY();  
+}  
+  
+int main() {  
+   Point p1(1.2, 2.4);  
+   Point p2(3., 4.2);  
+  
+   cout << "p1" << p1 << ", p2" << p2 << endl;  
+  
+   cout << "p1 + p2 = " << p1 + p2 << endl;  
+   cout << "p2 + p1 = " << p2 + p1 << endl;  
+  
+   cout << "p1 * 2. = " << p1 * 2. << endl;  
+   cout << "3. * p1 = " << 3. * p1 << endl;  
+  
+   cout << (p1 == p2 ? "p1 == p2" : "p1 != p2") << endl;  
+   Point p3(p1);  
+   cout << (p1 == p3 ? "p1 == p3" : "p1 != p3") << endl;  
+}
+```
+

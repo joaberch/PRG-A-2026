@@ -1,66 +1,47 @@
-#include <cmath>
-#include <cstdlib>
-#include <iomanip>
 #include <iostream>
 
 using namespace std;
 
-class Voiture {
-   unsigned capaciteReservoir;
-   double consommationMoyenne;
-   double nbLitresDansReservoir;
+class Point {
+   double x;
+   double y;
 public:
-   Voiture(unsigned capaciteReservoir, double consommationMoyenne)
-   : capaciteReservoir(capaciteReservoir),
-   consommationMoyenne(consommationMoyenne),
-   nbLitresDansReservoir(capaciteReservoir) {};
-
-   unsigned getCapaciteReservoir() const {return capaciteReservoir;};
-   double getConsommationMoyenne() const {return consommationMoyenne;};
-   double getNbLitresDansReservoir() const {return nbLitresDansReservoir;};
-
-   double effectuerTrajet(double nbKm, double prixEssence) {
-      const double cons = nbKm * consommationMoyenne / 100;
-      nbLitresDansReservoir -= cons;
-      while (nbLitresDansReservoir <= 0.0) {
-         nbLitresDansReservoir += capaciteReservoir;
-      }
-      return cons * prixEssence;
-   }
+   Point(const double dx, const double dy) : x(dx), y(dy) {};
+   double getX() const { return x; };
+   double getY() const { return y; };
 };
 
-void afficherPrixEssence(double prixEssence) {
-   cout << fixed << setprecision(2) << "Prix de l'essence : " << prixEssence << " Frs" << endl << defaultfloat;
+ostream& operator<<(ostream& os, const Point& p) {
+   return os << "(" << p.getX() << ", " << p.getY() << ")";
 }
 
-void afficherVoiture(const Voiture & v) {
-   cout << "Capacite du reservoir [l]      : " << v.getCapaciteReservoir() << endl
-        << fixed << setprecision(1)
-        << "Consommation moyenne [l/100km] : " << v.getConsommationMoyenne() << endl
-        << "Nb litres restants             : " << v.getNbLitresDansReservoir()
-        << endl << endl << defaultfloat;
+Point operator+(const Point& p1, const Point& p2) {
+   return Point{p1.getX() + p2.getX(), p1.getY() + p2.getY()};
 }
 
-void afficherCoutTrajet(double montant) {
-   cout << fixed << setprecision(2)
-        << "Cout du trajet : " << montant << " Frs"
-        << endl << endl << defaultfloat;
+Point operator*(const Point& p1, const double val) {
+   return Point{p1.getX()*val, p1.getY()*val};
+}
+Point operator*(const double val, const Point& p1) {
+   return p1*val; //commutative
+}
+bool operator==(const Point& p1, const Point& p2) {
+   return p1.getX()==p2.getX() && p1.getY()==p2.getY();
 }
 
 int main() {
-   double prixEssence = 1.7;   // en Frs par litre
-   afficherPrixEssence(prixEssence);
+   Point p1(1.2, 2.4);
+   Point p2(3., 4.2);
 
-   prixEssence = 1.95;
-   afficherPrixEssence(prixEssence);
+   cout << "p1" << p1 << ", p2" << p2 << endl;
 
-   Voiture v(52, 6.7);
+   cout << "p1 + p2 = " << p1 + p2 << endl;
+   cout << "p2 + p1 = " << p2 + p1 << endl;
 
-   afficherVoiture(v);
-   afficherCoutTrajet(v.effectuerTrajet(1000, prixEssence));
-   afficherVoiture(v);
-   afficherCoutTrajet(v.effectuerTrajet(200, prixEssence));
-   afficherVoiture(v);
+   cout << "p1 * 2. = " << p1 * 2. << endl;
+   cout << "3. * p1 = " << 3. * p1 << endl;
 
-   return EXIT_SUCCESS;
+   cout << (p1 == p2 ? "p1 == p2" : "p1 != p2") << endl;
+   Point p3(p1);
+   cout << (p1 == p3 ? "p1 == p3" : "p1 != p3") << endl;
 }
