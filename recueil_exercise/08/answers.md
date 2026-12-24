@@ -1354,3 +1354,118 @@ int main() {
 }
 ```
 
+#### 20-point4
+Reprenez la classe Point de l'exercice [03-01](https://github.com/HEIGVD-PRG1/PRG1_Recueil_Exercices/blob/main/08%20-%20Enum%20struct%20classes%20surcharge/19%20-%20Point%20avec%20constructeurs.md) et faites les modifications / ajouts nécessaires afin d'y intégrer les fonctionnalités suivantes :
+
+- Chaque point a des coordonnées comprises entre 0 et xMax pour x, et entre 0 et yMax pour y
+- Ces limites ne peuvent pas être modifiées après la création d'un point et peuvent être différentes d'un point à l'autre. Par defaut, xMax = yMax = 100
+- Ces limites sont mises en oeuvre de manière stricte par la classe. Tout appel à une méthode qui entrainerait un non respect des contraintes a un effet nul
+
+Le code ci-dessous doit s'exécuter correctement et afficher le résultat ci-après.
+
+```c
+#include <iostream>
+
+using namespace std;
+
+int main() {
+   Point p1(1.2, 2.4);
+   cout << "p1"; p1.afficher();
+   p1.deplacer(1., 3.);
+   cout << "p1"; p1.afficher();
+   p1.setX(4.);
+   cout << "p1"; p1.afficher();
+   p1.setY(7.);
+   cout << "p1"; p1.afficher();
+
+   Point p2(3., 4.2, 10., 10.);
+   cout << "p2"; p2.afficher();
+   p2.deplacer(15, 2);
+   cout << "p2"; p2.afficher();
+   p2.deplacer(3, 2);
+   cout << "p2"; p2.afficher();
+   p2.setX(-3);
+   cout << "p2"; p2.afficher();
+   p2.setY(12);
+   cout << "p2"; p2.afficher();
+}
+```
+
+```
+p1(1.2,2.4), contraintes: [0,100]x[0,100]
+p1(2.2,5.4), contraintes: [0,100]x[0,100]
+p1(4,5.4), contraintes: [0,100]x[0,100]
+p1(4,7), contraintes: [0,100]x[0,100]
+p2(3,4.2), contraintes: [0,10]x[0,10]
+p2(3,4.2), contraintes: [0,10]x[0,10]
+p2(6,6.2), contraintes: [0,10]x[0,10]
+p2(6,6.2), contraintes: [0,10]x[0,10]
+p2(6,6.2), contraintes: [0,10]x[0,10]
+```
+**Code**
+```c++
+#include <iostream>  
+  
+using namespace std;  
+  
+class Point {  
+   double x;  
+   double y;  
+   double xMax;  
+   double yMax;  
+  
+public:  
+   Point(const double x, const double y) : x(x), y(y), xMax(100.0), yMax(100.0) {};  
+   Point() : x(0.0), y(0.0), xMax(100.0), yMax(100.0) {};  
+   Point(const double x, const double y, const double xMax, const double yMax) : x(x), y(y), xMax(xMax), yMax(yMax) {};  
+  
+   void afficher() {  
+      cout << "(" << x << "," << y << "), contraintes: [0," << xMax << "]x[0," << yMax << "]" << endl;  
+   }  
+   void deplacer(const double x, const double y) {  
+      if (x_valide(this->x+x) && y_valide(this->y+y)) {  
+         this->x += x;  
+         this->y += y;  
+      }  
+   }  
+   void setX(const double x) {  
+      if (x_valide(x)) {  
+         this->x = x;  
+      }  
+   }  
+   void setY(const double y) {  
+      if (y_valide(y)) {  
+         this->y = y;  
+      }  
+   }  
+   bool x_valide(const double x) const {  
+      return x >= 0 and x <= xMax;  
+   }  
+   bool y_valide(const double y) const {  
+      return y >= 0 and y <= yMax;  
+   }  
+};  
+  
+int main() {  
+   Point p1(1.2, 2.4);  
+   cout << "p1"; p1.afficher();  
+   p1.deplacer(1., 3.);  
+   cout << "p1"; p1.afficher();  
+   p1.setX(4.);  
+   cout << "p1"; p1.afficher();  
+   p1.setY(7.);  
+   cout << "p1"; p1.afficher();  
+  
+   Point p2(3., 4.2, 10., 10.);  
+   cout << "p2"; p2.afficher();  
+   p2.deplacer(15, 2);  
+   cout << "p2"; p2.afficher();  
+   p2.deplacer(3, 2);  
+   cout << "p2"; p2.afficher();  
+   p2.setX(-3);  
+   cout << "p2"; p2.afficher();  
+   p2.setY(12);  
+   cout << "p2"; p2.afficher();  
+}
+```
+
