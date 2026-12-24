@@ -1181,3 +1181,93 @@ int main() {
 ```
 
 
+#### 18-point2
+Modifiez la structure Point de l'exercice [01-01](https://github.com/HEIGVD-PRG1/PRG1_Recueil_Exercices/blob/main/08%20-%20Enum%20struct%20classes%20surcharge/17%20-%20Structure%20Point.md) pour mettre en oeuvre une classe Point qui stocke les coordonnées x,y dans des attributs privés.
+
+Complétez le code suivant afin qu'il s'exécute correctement et affiche le résultat ci-après.
+
+```c
+#include <iostream>
+
+using namespace std;
+
+int main() {
+    Point centre;
+    centre.setX(0);
+    centre.setY(0);
+    centre.afficher();
+
+    Point p;
+    p.setX(1.2);
+    p.setY(2.4);
+    p.afficher();
+    
+    p.deplacer(0.8, 0.6);
+    p.afficher();
+
+    p.setX(5.5);
+    p.setY(10.3);
+    cout << p.getX() << " -- " << p.getY() << endl;
+}
+```
+
+```
+(0,0)
+(1.2,2.4)
+(2,3)
+5.5 -- 10.3
+```
+**Code**
+```c++
+#include <iostream>  
+  
+using namespace std;  
+  
+class Point {  
+   double x;  
+   double y;  
+  
+public:  
+   void setX(const double x) {  
+      this->x = x;  
+   }  
+   void setY(const double y) {  
+      this->y = y;  
+   }  
+   void afficher() {  
+      cout << "(" << x << "," << y << ")" << endl;  
+   }  
+  
+   void deplacer(const double x, const double y) {  
+      this->x += x;  
+      this->y += y;  
+   }  
+  
+   double getX() const {  
+      return x;  
+   }  
+   double getY() const {  
+      return y;  
+   }  
+};  
+  
+int main() {  
+   Point centre;  
+   centre.setX(0);  
+   centre.setY(0);  
+   centre.afficher();  
+  
+   Point p;  
+   p.setX(1.2);  
+   p.setY(2.4);  
+   p.afficher();  
+  
+   p.deplacer(0.8, 0.6);  
+   p.afficher();  
+  
+   p.setX(5.5);  
+   p.setY(10.3);  
+   cout << p.getX() << " -- " << p.getY() << endl;  
+}
+```
+
