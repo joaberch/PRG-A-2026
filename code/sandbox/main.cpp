@@ -1,40 +1,92 @@
 #include <iostream>
+#include <cstdlib>
+#include <array>
+#include <string>
+#include <iomanip>
 
-class MonEntier {
+using namespace std;
+
+//------------------------------------------------------------
+// class Jour
+// - déclaration
+// - définitions
+//------------------------------------------------------------
+
+int modJour(const int val) {
+   int r = val%7;
+   if (r<0) r+=7;
+   return r;
+}
+
+const array<string, 7> nomJour{"Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"};
+
+class Jour {
 public:
-   int value;
-   MonEntier(const int val) : value(val) {};
-   MonEntier() : value(0) {};
+   enum class JOUR {lundi=0, mardi, mercredi, jeudi, vendredi, samedi, dimanche};
 
-   void afficher() {
-      std::cout << "n = " << value << std::endl;
+   Jour() : jour(JOUR::lundi) {}
+   Jour(int val) : jour(static_cast<JOUR>(modJour(val))) {}
+   Jour(JOUR& val) : jour(val) {}
+   Jour(JOUR j) : jour(j) {}
+
+   int getJour() const {return static_cast<int>(jour);}
+   string toString() const {
+      return nomJour.at(getJour());
    }
+
+private:
+   JOUR jour;
 };
 
-bool operator==(const MonEntier &m1, const MonEntier &m2) {
-   return m1.value == m2.value;
+ostream& operator<<(ostream& os, const Jour& j) {
+   return os << j.toString();
+}
+bool operator<(const Jour& j1, const Jour& j2) {
+   return j1.getJour() < j2.getJour();
+}
+bool operator<=(const Jour& j1, const Jour& j2) {
+   return j1.getJour() <= j2.getJour();
+}
+bool operator>(const Jour& j1, const Jour& j2) {
+   return j1.getJour() > j2.getJour();
+}
+bool operator>=(const Jour& j1, const Jour& j2) {
+   return j1.getJour() >= j2.getJour();
+}
+bool operator==(const Jour& j1, const Jour& j2) {
+   return j1.getJour()==j2.getJour();
 }
 
-MonEntier operator+(const MonEntier &m1, const MonEntier &m2) {
-   return {m1.value + m2.value};
-}
-
-int operator+=(MonEntier & m1, const MonEntier & m2) {
-   return m1.value += m2.value;
-}
-
+//------------------------------------------------------------
 int main() {
-   MonEntier m0, m1(1), m2 = 5;
-   const MonEntier m3{7};
+   cout << std::left;
 
-   m0.afficher();
-   m1.afficher();
+   Jour j1(4);
+   Jour j2;
 
-   std::cout << (m0 == m1 ? "true" : "false") << std::endl;
-   std::cout << (m0 != m1 ? "true" : "false") << std::endl;
+   cout << setw(20) << "Jour()             => " << Jour()                    << endl;
+   cout << setw(20) << "Jour(JOUR)         => " << Jour(Jour::JOUR::mardi)   << endl;
+   cout << setw(20) << "Jour(int)          => " << Jour(3)                   << endl;
+   cout << setw(20) << "Jour(const Jour&)  => " << Jour(j1)                  << endl;
+   cout << setw(20) << "operator=          => " << (j2 = j1)                 << endl;
 
-   (m1 + m2).afficher();
-   m1 += m2;
-   m1.afficher();
-   (m3 + m2).afficher();
+   cout << endl;
+
+   cout << setw(20) << "Jour(-3)           => " << Jour(-3)                  << endl;
+   cout << setw(20) << "Jour(5)            => " << Jour( 5)                  << endl;
+   cout << setw(20) << "Jour(10)           => " << Jour(10)                  << endl;
+
+   j1 = Jour(Jour::JOUR::mercredi);
+
+   cout << endl;
+   cout << "j1 = " << j1                                                     << endl;
+   cout << "j2 = " << j2                                                     << endl;
+   cout << j1 << " <  " << j2 << " => " << (j1 <  j2 ? "true" : "false")     << endl;
+   cout << j1 << " <= " << j2 << " => " << (j1 <= j2 ? "true" : "false")     << endl;
+   cout << j1 << " >  " << j2 << " => " << (j1 >  j2 ? "true" : "false")     << endl;
+   cout << j1 << " >= " << j2 << " => " << (j1 >= j2 ? "true" : "false")     << endl;
+   cout << j1 << " == " << j2 << " => " << (j1 == j2 ? "true" : "false")     << endl;
+   cout << j1 << " != " << j2 << " => " << (j1 != j2 ? "true" : "false")     << endl;
+
+   return EXIT_SUCCESS;
 }
