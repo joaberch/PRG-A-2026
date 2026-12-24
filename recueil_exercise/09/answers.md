@@ -28,3 +28,42 @@ int* const ptr_i_2 = &i;
 | 7   | `ptr_i_2 = &j;`      | non                  | Un pointeur constant ne peut pas pointer vers un autre emplacement mémoire                                 |     |     |
 
 
+#### 02-pointer
+Coder en C++ les questions suivantes.
+
+**NB** : les instructions sont dépendantes les unes des autres
+
+1. Créer une variable `var1` de type `int` initialisée 1
+`int var1 = 1;`
+2. Créer une variable `var2` de type `int` initialisée 2
+`int var2 = 2;`
+3. Créer une constante `cste` de type `int` initialisée 3
+`const int cste = 3;`
+4. Créer un pointeur non constant `ptr1` non initialisé (de type int)
+`int* ptr1;`
+5. Créer un pointeur non constant `ptr2` pointant sur `var2`
+`int* ptr2 = &var2;`
+6. Faire pointer `ptr1` sur `var1`
+`ptr1 = &var1;`
+7. Modifier la valeur pointée par `ptr1` à 2
+`*ptr1 = 2;`
+8. Afficher `1` ou `0` selon si `ptr1` et `ptr2` pointent sur la même variable.  
+    Ne pas utiliser de `if`
+`std::cout << (ptr1==ptr2) << std::endl;`
+9. Afficher `1` ou `0` selon si `ptr1` et `ptr2` pointent sur une valeur identique.  
+    Ne pas utiliser de `if`
+`std::cout << (*ptr1==*ptr2) << std::endl;`
+10. Afficher l'addresse où se trouve `var1`
+`std::cout << &var1 << std::endl;`
+11. Afficher le contenu de `ptr1`  
+    Que peut-on dire de cette valeur ?
+`std::cout << ptr1 << std::endl;`  
+=> ce sera la même que `&var1`
+12. Afficher l'addresse où se trouve `ptr1`
+`std::cout << &ptr1 << std::endl;`
+13. Faire pointer `ptr1` sur `cste`
+Pas possible, un `int*` (avec droit RW) ne peut pas pointer sur une constante
+14. Déclarer un pointer non constant `ptr3` sur `cste`
+`const int* ptr3 = &cste;`
+
+

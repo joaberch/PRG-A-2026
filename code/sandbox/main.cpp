@@ -1,15 +1,17 @@
-#include <cstdlib>
-#include "message.h"
-
-using namespace std;
+#include <iostream>
 
 int main() {
-   Message msg("Pierre Burki", "Alfred Strohmeier");
-   msg.ajouter("Cher ami,");
-   msg.ajouter("RDV demain a 9h.");
-   msg.ajouter("Meilleures salutations.");
-
-   msg.ajouter("\nPierre");
-   msg.afficher(); // ou cout << msg.toString();
-   return EXIT_SUCCESS;
+   int var1 = 1;
+   int var2 = 2;
+   const int cste = 3;
+   int* ptr1;
+   int* ptr2 = &var2;
+   ptr1 = &var1;
+   *ptr1 = 2;
+   std::cout << (ptr1==ptr2) << std::endl;
+   std::cout << (*ptr1==*ptr2) << std::endl;
+   std::cout << &var1 << std::endl;
+   std::cout << ptr1 << std::endl;
+   std::cout << &ptr1 << std::endl;
+   const int* ptr3 = &cste;
 }
