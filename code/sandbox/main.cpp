@@ -1,47 +1,40 @@
 #include <iostream>
 
-using namespace std;
-
-class Point {
-   double x;
-   double y;
+class MonEntier {
 public:
-   Point(const double dx, const double dy) : x(dx), y(dy) {};
-   double getX() const { return x; };
-   double getY() const { return y; };
+   int value;
+   MonEntier(const int val) : value(val) {};
+   MonEntier() : value(0) {};
+
+   void afficher() {
+      std::cout << "n = " << value << std::endl;
+   }
 };
 
-ostream& operator<<(ostream& os, const Point& p) {
-   return os << "(" << p.getX() << ", " << p.getY() << ")";
+bool operator==(const MonEntier &m1, const MonEntier &m2) {
+   return m1.value == m2.value;
 }
 
-Point operator+(const Point& p1, const Point& p2) {
-   return Point{p1.getX() + p2.getX(), p1.getY() + p2.getY()};
+MonEntier operator+(const MonEntier &m1, const MonEntier &m2) {
+   return {m1.value + m2.value};
 }
 
-Point operator*(const Point& p1, const double val) {
-   return Point{p1.getX()*val, p1.getY()*val};
-}
-Point operator*(const double val, const Point& p1) {
-   return p1*val; //commutative
-}
-bool operator==(const Point& p1, const Point& p2) {
-   return p1.getX()==p2.getX() && p1.getY()==p2.getY();
+int operator+=(MonEntier & m1, const MonEntier & m2) {
+   return m1.value += m2.value;
 }
 
 int main() {
-   Point p1(1.2, 2.4);
-   Point p2(3., 4.2);
+   MonEntier m0, m1(1), m2 = 5;
+   const MonEntier m3{7};
 
-   cout << "p1" << p1 << ", p2" << p2 << endl;
+   m0.afficher();
+   m1.afficher();
 
-   cout << "p1 + p2 = " << p1 + p2 << endl;
-   cout << "p2 + p1 = " << p2 + p1 << endl;
+   std::cout << (m0 == m1 ? "true" : "false") << std::endl;
+   std::cout << (m0 != m1 ? "true" : "false") << std::endl;
 
-   cout << "p1 * 2. = " << p1 * 2. << endl;
-   cout << "3. * p1 = " << 3. * p1 << endl;
-
-   cout << (p1 == p2 ? "p1 == p2" : "p1 != p2") << endl;
-   Point p3(p1);
-   cout << (p1 == p3 ? "p1 == p3" : "p1 != p3") << endl;
+   (m1 + m2).afficher();
+   m1 += m2;
+   m1.afficher();
+   (m3 + m2).afficher();
 }
