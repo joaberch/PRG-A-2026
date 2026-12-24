@@ -2401,3 +2401,153 @@ int main() {
 }
 ```
 
+#### 30-point-separation
+Reprenez le code de l'exercice [04-01](https://github.com/HEIGVD-PRG1/PRG1_Recueil_Exercices/blob/main/08%20-%20Enum%20struct%20classes%20surcharge/25%20-%20Point%20avec%20operateurs.md) et réorganisez-le en compilation séparée.
+
+```
+Point.h
+Point.cpp
+main.cpp
+```
+
+Le résultat de l'exécution du programme ne doit pas changer.
+
+```
+p1(1.2,2.4), p2(3,4.2)
+p1 + p2 = (4.2,6.6)
+p2 + p1 = (4.2,6.6)
+p1 * 2. = (2.4,4.8)
+3. * p1 = (3.6,7.2)
+p1 != p2
+p1 == p3
+```
+**Code**
+_point.h_
+```c++
+#ifndef POINT_H
+#define POINT_H
+
+#include <iostream>
+#include <utility>
+
+class Point {
+public:
+    Point();
+    Point(double x, double y);
+    Point(const Point& p);
+    void setX(double x);
+    void setY(double y);
+    double getX() const;
+    double getY() const;
+    void deplacer(double dx, double dy);
+    void afficher() const;    
+private:
+    double x, y;
+};
+
+// -----------------------------------------------------------------
+std::pair<double, double> analyserPoint(const Point& p);
+std::ostream& operator<<(std::ostream& os, const Point& p);
+Point operator+(const Point& lhs, const Point& rhs);
+Point operator*(const Point& p, double d);
+Point operator*(double d, const Point& p);
+bool operator==(const Point& lhs, const Point& rhs);
+
+// -----------------------------------------------------------------
+#endif /* POINT_H */
+```
+_point.cpp_
+```c++
+#include <iostream>
+#include <utility>
+
+#include "Point.h"
+
+using namespace std;
+
+Point::Point() : Point(0., 0.) {}
+
+Point::Point(double x, double y) : x(x), y(y) {}
+
+Point::Point(const Point& p) : Point(p.x, p.y) {}
+
+void Point::setX(double x){
+    this->x = x;
+}
+
+void Point::setY(double y){
+    this->y = y;
+}
+
+double Point::getX() const {
+    return this->x;
+}
+
+double Point::getY() const {
+    return this->y;
+}
+
+void Point::deplacer(double dx, double dy) {
+    x += dx;
+    y += dy;
+}
+
+void Point::afficher() const {
+    cout << "(" << x << "," << y << ")" << endl;
+}
+
+// -----------------------------------------------------------------
+pair<double, double> analyserPoint(const Point& p){
+    return {p.getX(), p.getY()};
+}
+
+ostream& operator<<(ostream& os, const Point& p) {
+    return os << "(" << p.getX() << "," << p.getY() << ")";
+}
+
+Point operator+(const Point& lhs, const Point& rhs) {
+    return Point(lhs.getX() + rhs.getX(), lhs.getY() + rhs.getY());
+}
+
+Point operator*(const Point& p, double d) {
+    return Point(p.getX() * d, p.getY() * d);
+}
+
+Point operator*(double d, const Point& p) {
+    return p * d;
+}
+
+bool operator==(const Point& lhs, const Point& rhs) {
+    return lhs.getX() == rhs.getX() and lhs.getY() == rhs.getY();
+}
+```
+_main.cpp_
+```c++
+#include <iostream>
+#include <cstdlib>
+
+#include "Point.h"
+
+using namespace std;
+
+int main() {
+
+    Point p1(1.2, 2.4);
+    Point p2(3., 4.2);
+
+    cout << "p1" << p1 << ", p2" << p2 << endl;
+
+    cout << "p1 + p2 = " << p1 + p2 << endl;
+    cout << "p2 + p1 = " << p2 + p1 << endl;
+
+    cout << "p1 * 2. = " << p1 * 2. << endl;
+    cout << "3. * p1 = " << 3. * p1 << endl;
+
+    cout << (p1 == p2 ? "p1 == p2" : "p1 != p2") << endl;
+    Point p3(p1);
+    cout << (p1 == p3 ? "p1 == p3" : "p1 != p3") << endl;
+
+    return EXIT_SUCCESS;
+}
+```
+
