@@ -2693,3 +2693,135 @@ int main() {
 }
 ```
 
+#### 32-message
+Implémenter une classe Message permettant de modéliser un message (email). Un message se caractérise par un expéditeur, un destinataire, une date-heure de création ainsi qu'un contenu (le texte du message). La classe doit mettre à disposition :
+
+- un constructeur qui prend en paramètres l'expéditeur et le destinataire et qui fixe automatiquement la date-heure courante. Considérer qu'une fois celle-ci fixée, elle ne doit plus pouvoir être modifiée (attribut privé sans setter).
+- une fonction membre qui permet d'ajouter une ligne de texte au contenu du message
+- une fonction membre toString qui convertit l'objet message en une unique chaîne de caractères comme suit "From : xxx\nTo : yyy\nDate : zzz\n…"
+- une fonction membre qui permet d'afficher à l'écran le message.
+
+**Note :**
+
+- Résoudre le problème ci-dessus en exploitant la compilation séparée
+- Pour la question de la date-heure de création et de sa mise en forme, consulter la librairie et, en particulier, la fonction strftime.
+
+Exemple de
+
+```c
+std::time_t dateNow = time(NULL);
+const string FORMAT = "%d.%m.%Y %X"; // Exemple : 24.11.2023 16:10:25
+char buffer[256];
+strftime(buffer, sizeof (buffer), FORMAT.c_str(), localtime(&dateNow)); // ex. buffer == "24.11.2023 16:10:25"
+```
+
+Le code ci-dessous doit s'exécuter correctement et affiche le résultat ci-après.
+
+```c
+#include <cstdlib>
+#include "message.h"
+
+using namespace std;
+
+int main() {
+   Message msg("Pierre Burki", "Alfred Strohmeier");
+   msg.ajouter("Cher ami,");
+   msg.ajouter("RDV demain a 9h.");
+   msg.ajouter("Meilleures salutations.");
+
+   msg.ajouter("\nPierre");
+   msg.afficher(); // ou cout << msg.toString();
+   return EXIT_SUCCESS;
+}
+```
+
+```
+From : Pierre Burki       
+To   : Alfred Strohmeier  
+Date : 29.11.2023 09:43:25
+
+Cher ami,
+RDV demain a 9h.
+Meilleures salutations.   
+
+Pierre
+```
+**Code**
+_message.h_
+```c++
+#ifndef TEST_MESSAGE_H  
+#define TEST_MESSAGE_H  
+  
+#include <string>  
+#include <ctime>  
+#include <vector>  
+  
+class Message {  
+    std::string expediteur;  
+    std::string destinataire;  
+    std::time_t date_creation;  
+    std::vector<std::string> message;  
+public:  
+    Message(const std::string& expediteur, const std::string& destinataire);  
+    void ajouter(const std::string & toAdd);  
+    std::string toString() const;  
+    void afficher() const;  
+};  
+  
+#endif //TEST_MESSAGE_H
+```
+_message.cpp_
+```c++
+#include "message.h"  
+  
+#include <format>  
+#include <iostream>  
+#include <sstream>  
+  
+Message::Message(const std::string &expediteur, const std::string &destinataire) {  
+    this->expediteur = expediteur;  
+    this->destinataire = destinataire;  
+    this->date_creation = time(0);  
+    this->message = std::vector<std::string>();  
+}  
+  
+void Message::ajouter(const std::string & toAdd) {  
+    this->message.push_back(toAdd);  
+}  
+  
+std::string Message::toString() const {  
+    const std::string FORMAT = "%d.%m.%Y %X";  
+    char buffer[256];  
+    strftime(buffer, sizeof (buffer), FORMAT.c_str(), localtime(&date_creation));  
+  
+    std::stringstream os;  
+    for (auto line : message) {  
+        os << line << std::endl;  
+    }  
+  
+    return "From : " + expediteur + "\nTo : " + destinataire + "\nDate : "  
+    + buffer + "\n\n" + os.str() + "\n";  
+}  
+  
+void Message::afficher() const {  
+    std::cout << toString();  
+}
+```
+_main.cpp_
+```c++
+#include <cstdlib>  
+#include "message.h"  
+  
+using namespace std;  
+  
+int main() {  
+   Message msg("Pierre Burki", "Alfred Strohmeier");  
+   msg.ajouter("Cher ami,");  
+   msg.ajouter("RDV demain a 9h.");  
+   msg.ajouter("Meilleures salutations.");  
+  
+   msg.ajouter("\nPierre");  
+   msg.afficher(); // ou cout << msg.toString();  
+   return EXIT_SUCCESS;  
+}
+```
