@@ -2551,3 +2551,145 @@ int main() {
 }
 ```
 
+#### 31-car
+Reprenez le code de l'exercice 03-03 et réorganisez-le en compilation séparée.
+
+```
+Voiture.h
+Voiture.cpp
+main.cpp
+```
+
+Le prix de l'essence n'est plus un membre de la classe : il est conservé dans le `main` et passé en paramètre de `effectuerTrajet`.
+
+Le résultat de l'exécution du programme ne doit pas changer.
+
+```
+Prix de l'essence : 1.70 Frs
+
+Prix de l'essence : 1.95 Frs
+
+Capacite du reservoir [l]      : 52
+Consommation moyenne [l/100km] : 6.7
+Nb litres restants             : 52.0
+
+Cout du trajet : 130.65 Frs
+
+Capacite du reservoir [l]      : 52
+Consommation moyenne [l/100km] : 6.7
+Nb litres restants             : 37.0
+
+Cout du trajet : 26.13 Frs
+
+Capacite du reservoir [l]      : 52
+Consommation moyenne [l/100km] : 6.7
+Nb litres restants             : 23.6
+```
+**Code**
+_car.h_
+```c++
+#ifndef VOITURE_H
+#define VOITURE_H
+
+class Voiture {
+public:
+   Voiture(unsigned capaciteReservoir, double consommationMoyenne);
+   unsigned getCapaciteReservoir() const;
+   double getConsommationMoyenne() const;
+   double getNbLitresDansReservoir() const;
+   // prixEssence en Frs par litre ; en valeur de retour : le coût du trajet
+   double effectuerTrajet(double nbKm, double prixEssence);
+private:
+   // fixés à la construction : privés et sans setter, ils ne peuvent pas être modifiés
+   unsigned capaciteReservoir;     // en litres
+   double   consommationMoyenne;   // litres aux 100 km
+   double   nbLitresDansReservoir; // nb de litres actuellement dans le réservoir
+};
+
+#endif /* VOITURE_H */
+```
+_car.cpp_
+```c++
+#include "Voiture.h"
+
+Voiture::Voiture(unsigned capaciteReservoir, double consommationMoyenne)
+: capaciteReservoir(capaciteReservoir),
+  consommationMoyenne(consommationMoyenne),
+  nbLitresDansReservoir(capaciteReservoir) {
+}
+
+unsigned Voiture::getCapaciteReservoir() const {
+   return capaciteReservoir;
+}
+
+double Voiture::getConsommationMoyenne() const {
+   return consommationMoyenne;
+}
+
+double Voiture::getNbLitresDansReservoir() const {
+   return nbLitresDansReservoir;
+}
+
+double Voiture::effectuerTrajet(double nbKm, double prixEssence) {
+   const double CONSOMMATION = nbKm * consommationMoyenne / 100;
+   nbLitresDansReservoir -= CONSOMMATION;
+   while (nbLitresDansReservoir <= 0)
+      nbLitresDansReservoir += capaciteReservoir;
+   return CONSOMMATION * prixEssence;
+}
+```
+_main.cpp_
+```c++
+#include <iostream>
+#include <iomanip>
+#include <cstdlib>
+
+#include "Voiture.h"
+
+using namespace std;
+
+/*
+* Ces trois fonctions sont auxiliaires dans le main,
+* la fonction afficherVoiture pourrait éventuellement être définie dans Voiture.h et Voiture.cpp
+*/
+
+void afficherPrixEssence(double prix) {
+   cout << fixed << setprecision(2)
+        << "Prix de l'essence : " << prix << " Frs"
+        << endl << endl << defaultfloat;
+}
+
+void afficherVoiture(const Voiture& v) {
+  cout << "Capacite du reservoir [l]      : " << v.getCapaciteReservoir() << endl
+       << fixed << setprecision(1) 
+       << "Consommation moyenne [l/100km] : " << v.getConsommationMoyenne() << endl
+       << "Nb litres restants             : " << v.getNbLitresDansReservoir()
+       << endl << endl << defaultfloat;
+}
+
+void afficherCoutTrajet(double montant) {
+   cout << fixed << setprecision(2)
+        << "Cout du trajet : " << montant << " Frs"
+        << endl << endl << defaultfloat;        
+}
+
+int main() {
+
+   double prixEssence = 1.7;   // en Frs par litre
+   afficherPrixEssence(prixEssence);
+
+   prixEssence = 1.95;
+   afficherPrixEssence(prixEssence);
+
+   Voiture v(52, 6.7);
+
+   afficherVoiture(v);
+   afficherCoutTrajet(v.effectuerTrajet(1000, prixEssence));
+   afficherVoiture(v);
+   afficherCoutTrajet(v.effectuerTrajet(200, prixEssence));
+   afficherVoiture(v);
+
+   return EXIT_SUCCESS;
+}
+```
+
